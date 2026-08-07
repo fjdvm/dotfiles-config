@@ -1,0 +1,64 @@
+[global]
+    # ─── Display ─────────────────────────────────────────────────────────────
+    monitor = 0
+    follow = mouse
+
+    # ─── Geometry ────────────────────────────────────────────────────────────
+    width = 350
+    height = 100
+    origin = top-right
+    offset = 20x50
+    notification_limit = 5
+
+    # ─── Appearance ──────────────────────────────────────────────────────────
+    transparency = 10
+    corner_radius = 8
+    frame_width = 2
+    frame_color = "#0073e5"
+    separator_color = frame
+    gap_size = 5
+
+    # ─── Text ────────────────────────────────────────────────────────────────
+    font = CaskaydiaCove Nerd Font 10
+    markup = full
+    format = "<b>%s</b>\n%b"
+    alignment = left
+    vertical_alignment = center
+    word_wrap = yes
+    ellipsize = end
+
+    # ─── Behavior ────────────────────────────────────────────────────────────
+    sort = yes
+    idle_threshold = 120
+    show_age_threshold = 60
+    sticky_history = yes
+    history_length = 20
+
+    # ─── Icons ───────────────────────────────────────────────────────────────
+    icon_position = left
+    min_icon_size = 32
+    max_icon_size = 64
+    icon_path = /usr/share/icons/Yaru-blue-dark/status/symbolic:/usr/share/icons/Yaru-blue-dark/devices/symbolic
+
+    # ─── Mouse Actions ───────────────────────────────────────────────────────
+    mouse_left_click = close_current
+    mouse_middle_click = do_action, close_current
+    mouse_right_click = close_all
+
+[urgency_low]
+    background = "#2c2c2c"
+    foreground = "#ffffff"
+    frame_color = "#3d3d3d"
+    timeout = 5
+
+[urgency_normal]
+    background = "#2c2c2c"
+    foreground = "#ffffff"
+    frame_color = "#0073e5"
+    timeout = 10
+
+[urgency_critical]
+    background = "#2c2c2c"
+    foreground = "#ffffff"
+    frame_color = "#cc0000"
+    timeout = 0

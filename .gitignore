@@ -1,0 +1,25 @@
+# Editor/IDE
+*.swp
+*.swo
+*~
+.vscode/
+.idea/
+*.code-workspace
+
+# OS
+.DS_Store
+Thumbs.db
+.directory
+
+# Nvim
+src/nvim/lazy-lock.json
+src/nvim/plugin/
+
+# Backups
+*.bak
+*.orig
+*.tmp
+
+# Secrets / local overrides
+.env
+*.local

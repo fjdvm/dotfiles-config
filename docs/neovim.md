@@ -1,0 +1,211 @@
+# Neovim
+
+Lua-based configuration using lazy.nvim as the plugin manager. Designed for polyglot development with LSP, autocompletion, and format-on-save.
+
+---
+
+## Architecture
+
+```
+init.lua                    # Entry point — loads modules in order
+lua/
+├── lsp.lua                 # LSP server configurations and on_attach keymaps
+├── config/
+│   ├── options.lua         # Editor options (tabs, numbers, clipboard)
+│   ├── keymaps.lua         # Global keymaps + tmux integration helpers
+│   ├── autocmds.lua        # Autocommands (yank highlight)
+│   ├── filetypes.lua       # Custom filetype associations
+│   ├── lazy.lua            # Plugin manager bootstrap + setup
+│   └── transparency.lua    # Background clearing for terminal opacity
+└── plugins/                # One file per plugin (lazy.nvim spec)
+```
+
+Load order: `options` -> `keymaps` -> `autocmds` -> `filetypes` -> `lsp` -> `lazy` (plugins) -> `transparency`.
+
+---
+
+## Keybindings
+
+Leader key: `Space`
+
+### Navigation
+
+| Keybinding | Action |
+|---|---|
+| `Ctrl+h/j/k/l` | Navigate between vim/tmux panes (vim-tmux-navigator) |
+| `Shift+l` | Next buffer |
+| `Shift+h` | Previous buffer |
+| `<leader>db` | Delete current buffer |
+
+### LSP
+
+| Keybinding | Action |
+|---|---|
+| `gd` | Go to definition |
+| `gD` | Go to declaration |
+| `gi` | Go to implementation |
+| `gr` | References |
+| `gy` | Type definition |
+| `K` | Hover documentation |
+| `Ctrl+k` | Signature help |
+| `<leader>la` | Code action |
+| `<leader>lr` | Rename |
+| `<leader>lf` | Format (async) |
+| `<leader>ld` | Diagnostic float |
+| `[d` / `]d` | Previous/next diagnostic |
+
+### File Explorer (Neo-tree)
+
+| Keybinding | Action |
+|---|---|
+| `<leader>e` | Toggle Neo-tree (left panel) |
+
+### Fuzzy Finder (Telescope)
+
+| Keybinding | Action |
+|---|---|
+| `<leader>ff` | Find files |
+| `<leader>fg` | Live grep |
+| `<leader>fb` | Buffers |
+| `<leader>fh` | Help tags |
+
+### Diagnostics (Trouble)
+
+| Keybinding | Action |
+|---|---|
+| `<leader>xx` | Workspace diagnostics |
+| `<leader>xd` | Document diagnostics |
+| `<leader>xl` | Location list |
+| `<leader>xq` | Quickfix list |
+
+### Bufferline
+
+| Keybinding | Action |
+|---|---|
+| `<leader>bn` | Next buffer (bufferline) |
+| `<leader>bp` | Previous buffer (bufferline) |
+| `<leader>br` | Close buffers to right |
+| `<leader>bl` | Close buffers to left |
+| `<leader>bo` | Close other buffers |
+| `<leader>bs` | Sort by directory |
+| `<leader>bP` | Toggle pin |
+
+### Terminal (ToggleTerm)
+
+| Keybinding | Action |
+|---|---|
+| `Ctrl+\` | Toggle vertical terminal |
+| `Esc Esc` | Exit terminal mode |
+| `jk` | Exit terminal mode |
+
+### tmux Integration
+
+| Keybinding | Action |
+|---|---|
+| `<leader>tf` | Send current file path to tmux pane |
+| `<leader>ts` (visual) | Send selection to tmux pane |
+
+Target pane is identified by title (default: `"agent"`). Change with `:let g:tmux_target_pane_title = "mypane"`.
+
+### Formatting
+
+| Keybinding | Action |
+|---|---|
+| `Ctrl+Shift+'` | Format buffer (manual) |
+
+Format-on-save is enabled by default (except for C/C++).
+
+### Markdown
+
+| Keybinding | Action |
+|---|---|
+| `<leader>md` | Toggle markdown preview |
+| `Ctrl+Shift+v` | Toggle markdown preview (in .md files) |
+
+---
+
+## LSP Servers
+
+| Server | Language |
+|---|---|
+| lua_ls | Lua |
+| pyright | Python |
+| ruff | Python (linting/formatting) |
+| ts_ls | TypeScript / JavaScript |
+| eslint | JS/TS linting |
+| gopls | Go |
+| clangd | C / C++ |
+| omnisharp | C# |
+| rust_analyzer | Rust |
+| tailwindcss | Tailwind CSS |
+| intelephense | PHP |
+| djlsp | Django |
+
+Servers are installed automatically via mason-lspconfig.
+
+---
+
+## Formatters
+
+| Language | Formatter |
+|---|---|
+| Lua | stylua |
+| Go | goimports, gofmt |
+| C/C++ | clang-format |
+| C# | csharpier |
+| Rust | rustfmt |
+| Python | black |
+| JS/TS/JSON/YAML/HTML/CSS | prettier |
+
+---
+
+## Linters
+
+| Language | Linter |
+|---|---|
+| Python | ruff |
+| Go | golangci-lint |
+
+Linting runs on BufReadPost, BufWritePost, and InsertLeave.
+
+---
+
+## Plugin List
+
+| Plugin | Purpose |
+|---|---|
+| lazy.nvim | Plugin manager |
+| blink.cmp | Autocompletion |
+| LuaSnip | Snippet engine |
+| mason.nvim | LSP/tool installer |
+| mason-lspconfig.nvim | Mason-LSP bridge |
+| mason-tool-installer.nvim | Auto-install formatters/linters |
+| nvim-lspconfig | LSP configuration |
+| conform.nvim | Formatting |
+| nvim-lint | Linting |
+| neo-tree.nvim | File explorer |
+| telescope.nvim | Fuzzy finder |
+| telescope-fzf-native.nvim | FZF sorter for Telescope |
+| nvim-treesitter | Syntax highlighting |
+| bufferline.nvim | Tab/buffer bar |
+| lualine.nvim | Status line |
+| trouble.nvim | Diagnostics list |
+| toggleterm.nvim | Integrated terminal |
+| vim-tmux-navigator | Vim/tmux pane navigation |
+| nvim-autopairs | Auto-close brackets |
+| indent-blankline.nvim | Indentation guides |
+| dashboard-nvim | Startup screen |
+| nvim-notify | Notification UI |
+| markdown-preview.nvim | Browser markdown preview |
+| nvim-web-devicons | File type icons |
+| nvim-lsp-file-operations | LSP-aware file operations |
+| nvim-window-picker | Window selection for Neo-tree |
+
+---
+
+## Design Decisions
+
+- **termguicolors = false**: The terminal palette (Tokyo Night from Alacritty) is used directly, ensuring visual consistency without needing a Neovim colorscheme plugin.
+- **Transparency module**: Clears background highlights on all UI elements so the terminal's opacity setting shows through.
+- **blink.cmp over nvim-cmp**: Newer, faster, simpler API with built-in ghost text and signature help.
+- **No colorscheme plugin**: Colors come from the terminal emulator's palette, reducing plugin count and ensuring consistency across tmux splits.

@@ -1,0 +1,65 @@
+# i3status config - Yaru-blue-dark style
+# Docs: https://i3wm.org/i3status/manpage.html
+
+general {
+    output_format = "i3bar"
+    colors = true
+    color_good = "#0073e5"
+    color_degraded = "#e5a50a"
+    color_bad = "#cc0000"
+    interval = 5
+}
+
+order += "wireless wlp0s20f3"
+order += "ethernet enp2s0"
+order += "battery BAT1"
+order += "cpu_usage"
+order += "memory"
+order += "volume master"
+order += "tztime local"
+
+wireless wlp0s20f3 {
+    format_up = "  %essid %quality"
+    format_down = "  down"
+}
+
+ethernet enp2s0 {
+    format_up = "󰈀 %ip"
+    format_down = ""
+}
+
+battery BAT1 {
+    format = "%status %percentage %remaining"
+    format_down = ""
+    status_chr = "󰂄"
+    status_bat = "󰁹"
+    status_unk = "?"
+    status_full = "󰁹"
+    low_threshold = 20
+    threshold_type = "percentage"
+    path = "/sys/class/power_supply/BAT1/uevent"
+}
+
+cpu_usage {
+    format = " %usage"
+    max_threshold = 90
+    degraded_threshold = 60
+}
+
+memory {
+    format = "󰍛 %used/%total"
+    threshold_degraded = "1G"
+    threshold_critical = "200M"
+}
+
+volume master {
+    format = "󰕾 %volume"
+    format_muted = "󰖁 muted"
+    device = "default"
+    mixer = "Master"
+    mixer_idx = 0
+}
+
+tztime local {
+    format = " %a %b %d  %H:%M"
+}

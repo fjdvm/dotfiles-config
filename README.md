@@ -1,0 +1,245 @@
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+[![OS: Linux](https://img.shields.io/badge/OS-Linux-FCC624?logo=linux&logoColor=black)](https://www.linux.org/)
+[![WM: i3](https://img.shields.io/badge/WM-i3-3c8cd4?logo=i3&logoColor=white)](https://i3wm.org/)
+[![Editor: Neovim](https://img.shields.io/badge/Editor-Neovim-57A143?logo=neovim&logoColor=white)](https://neovim.io/)
+[![Terminal: Alacritty](https://img.shields.io/badge/Terminal-Alacritty-F46D01?logo=alacritty&logoColor=white)](https://alacritty.org/)
+[![Multiplexer: tmux](https://img.shields.io/badge/Multiplexer-tmux-1BB91F?logo=tmux&logoColor=white)](https://github.com/tmux/tmux)
+
+---
+
+# dotfiles
+
+Personal configuration files for a Linux development environment built around i3, Neovim, tmux, and Alacritty. Designed for a keyboard-driven, distraction-free workflow with a cohesive Tokyo Night color palette across all tools.
+
+---
+
+## Table of Contents
+
+- [Overview](#overview)
+- [Directory Structure](#directory-structure)
+- [Components](#components)
+- [Prerequisites](#prerequisites)
+- [Installation](#installation)
+- [Documentation](#documentation)
+- [License](#license)
+
+---
+
+## Overview
+
+This repository contains the source configuration for a tightly integrated Linux desktop environment. Each component is configured to complement the others:
+
+- **Alacritty** launches tmux automatically on startup
+- **tmux** provides session and window management with vim-style keybindings
+- **Neovim** integrates with tmux via `vim-tmux-navigator` for seamless pane navigation
+- **i3** manages workspaces and windows with minimal overhead
+
+The color scheme (Tokyo Night) and font (Nerd Fonts) are shared across all components for visual consistency.
+
+---
+
+## Directory Structure
+
+```
+dotfiles/
+├── src/
+│   ├── alacritty/          # Terminal emulator
+│   │   └── alacritty.toml
+│   ├── i3/                 # Window manager + related services
+│   │   ├── config
+│   │   ├── install.sh
+│   │   ├── lock.sh
+│   │   ├── lightdm-gtk-greeter.conf
+│   │   ├── dunst/
+│   │   │   └── dunstrc
+│   │   ├── i3status/
+│   │   │   └── config
+│   │   └── picom/
+│   │       └── picom.conf
+│   ├── nvim/               # Text editor
+│   │   ├── init.lua
+│   │   ├── lazyvim.json
+│   │   └── lua/
+│   │       ├── lsp.lua
+│   │       ├── config/
+│   │       │   ├── autocmds.lua
+│   │       │   ├── filetypes.lua
+│   │       │   ├── keymaps.lua
+│   │       │   ├── lazy.lua
+│   │       │   ├── options.lua
+│   │       │   └── transparency.lua
+│   │       └── plugins/
+│   │           ├── autocomplete.lua
+│   │           ├── autoformatter.lua
+│   │           ├── bufferline.lua
+│   │           ├── dashboard.lua
+│   │           ├── indent-blankline.lua
+│   │           ├── linting.lua
+│   │           ├── lualine.lua
+│   │           ├── markdown-preview.lua
+│   │           ├── mason-lspconfig.lua
+│   │           ├── neotree.lua
+│   │           ├── notify.lua
+│   │           ├── nvim-autopairs.lua
+│   │           ├── telescope.lua
+│   │           ├── toggleterm.lua
+│   │           ├── treesitter.lua
+│   │           ├── trouble.lua
+│   │           └── vim-tmux-navigator.lua
+│   └── tmux/               # Terminal multiplexer
+│       └── .tmux.conf
+├── docs/                   # Extended documentation
+│   ├── i3.md
+│   ├── neovim.md
+│   ├── tmux.md
+│   └── alacritty.md
+├── .gitignore
+├── LICENSE
+└── README.md
+```
+
+---
+
+## Components
+
+### Alacritty
+
+GPU-accelerated terminal emulator configured with:
+
+- Tokyo Night color scheme (imported from alacritty-themes)
+- FiraCode Nerd Font at 12pt
+- Borderless window with 85% opacity
+- Auto-launches tmux on startup (new session per window)
+- Maximized startup mode with dynamic padding
+
+### i3 Window Manager
+
+Tiling window manager with a minimal 3-workspace setup:
+
+- **Mod key**: Alt (Mod1)
+- **Navigation**: Vim-style `h/j/k/l`
+- **Launcher**: Rofi (`mod+d`)
+- **Lock screen**: Blurred screenshot via i3lock (`mod+Shift+x`)
+- **Gaps**: 8px inner, 4px outer with rounded corners (picom)
+- **Notifications**: Dunst with Yaru-blue-dark styling
+- **Status bar**: i3status with battery, Wi-Fi, CPU, memory, volume, date/time
+- **Compositor**: Picom with fading, shadows, and transparency
+- Includes `install.sh` for automated package installation on Ubuntu/Debian
+
+### Neovim
+
+Modern Lua-based configuration using lazy.nvim as the plugin manager:
+
+- **LSP support**: Lua, Python, TypeScript, Go, Rust, C/C++, C#, PHP, Django
+- **Autocompletion**: blink.cmp with LuaSnip
+- **Formatting**: conform.nvim (Prettier, Black, gofmt, stylua, clang-format, rustfmt)
+- **Linting**: nvim-lint (Ruff, golangci-lint)
+- **File explorer**: Neo-tree (left panel)
+- **Fuzzy finder**: Telescope
+- **Git integration**: lualine branch/diff display
+- **Terminal**: ToggleTerm (vertical split)
+- **tmux integration**: vim-tmux-navigator + custom send-to-pane keymaps
+- **Transparency**: Background cleared for terminal opacity passthrough
+- **Dashboard**: Custom ASCII art startup screen
+
+### tmux
+
+Terminal multiplexer configured for development workflows:
+
+- **Prefix**: `C-j` (secondary: `C-f`)
+- **Pane navigation**: `Alt+h/j/k/l` (no prefix, integrates with vim-tmux-navigator)
+- **Window switching**: `Alt+q` / `Alt+w`
+- **Theme**: Tokyo Night (matches Alacritty and Neovim)
+- **Status bar**: Top position with session name, host, and date/time
+- **Auto-destroy**: Sessions destroyed when terminal closes
+- **Mouse**: Enabled for selection and scrolling
+- **Vi mode**: Copy-mode with vi bindings and xclip integration
+
+---
+
+## Prerequisites
+
+| Dependency | Purpose |
+|---|---|
+| [i3-wm](https://i3wm.org/) | Window manager |
+| [i3status](https://i3wm.org/i3status/) | Status bar |
+| [i3lock](https://i3wm.org/i3lock/) | Screen locker |
+| [picom](https://github.com/yshui/picom) | Compositor |
+| [dunst](https://dunst-project.org/) | Notifications |
+| [rofi](https://github.com/davatorium/rofi) | Application launcher |
+| [feh](https://feh.finalrewind.org/) | Wallpaper |
+| [flameshot](https://flameshot.org/) | Screenshots |
+| [Neovim](https://neovim.io/) >= 0.10 | Text editor |
+| [tmux](https://github.com/tmux/tmux) >= 3.0 | Terminal multiplexer |
+| [Alacritty](https://alacritty.org/) | Terminal emulator |
+| [FiraCode Nerd Font](https://www.nerdfonts.com/) | Primary font |
+| [CaskaydiaCove Nerd Font](https://www.nerdfonts.com/) | i3/bar font |
+| [xclip](https://github.com/astrand/xclip) | Clipboard integration |
+| [Node.js](https://nodejs.org/) | Markdown preview plugin |
+
+For a quick installation of i3-related packages on Ubuntu/Debian:
+
+```bash
+sudo bash src/i3/install.sh
+```
+
+---
+
+## Installation
+
+Clone the repository and create symbolic links to the appropriate locations:
+
+```bash
+git clone https://github.com/Fj/dotfiles.git ~/dotfiles
+```
+
+```bash
+# Alacritty
+ln -sf ~/dotfiles/src/alacritty/alacritty.toml ~/.config/alacritty/alacritty.toml
+
+# i3
+ln -sf ~/dotfiles/src/i3/config ~/.config/i3/config
+ln -sf ~/dotfiles/src/i3/lock.sh ~/.config/i3/lock.sh
+ln -sf ~/dotfiles/src/i3/install.sh ~/.config/i3/install.sh
+ln -sf ~/dotfiles/src/i3/i3status/config ~/.config/i3status/config
+ln -sf ~/dotfiles/src/i3/picom/picom.conf ~/.config/picom/picom.conf
+ln -sf ~/dotfiles/src/i3/dunst/dunstrc ~/.config/dunst/dunstrc
+
+# Neovim
+ln -sf ~/dotfiles/src/nvim/init.lua ~/.config/nvim/init.lua
+ln -sf ~/dotfiles/src/nvim/lazyvim.json ~/.config/nvim/lazyvim.json
+ln -sfn ~/dotfiles/src/nvim/lua ~/.config/nvim/lua
+
+# tmux
+ln -sf ~/dotfiles/src/tmux/.tmux.conf ~/.tmux.conf
+```
+
+After linking, reload each tool:
+
+```bash
+# i3
+# Press mod+Shift+r
+
+# tmux
+tmux source-file ~/.tmux.conf
+
+# Neovim
+# Restart nvim — lazy.nvim will auto-install plugins on first launch
+```
+
+---
+
+## Documentation
+
+Detailed per-component documentation is available in the [`docs/`](docs/) directory:
+
+- [`docs/i3.md`](docs/i3.md) — i3 keybindings, workspace layout, and companion services
+- [`docs/neovim.md`](docs/neovim.md) — Plugin list, LSP configuration, and keybinding reference
+- [`docs/tmux.md`](docs/tmux.md) — Session workflow, keybindings, and theme details
+- [`docs/alacritty.md`](docs/alacritty.md) — Configuration options and theming
+
+---
+
+## License
+
+This project is licensed under the MIT License. See [LICENSE](LICENSE) for details.
