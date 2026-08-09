@@ -14,48 +14,14 @@ jobs:
       - uses: actions/checkout@v4
 
       - name: Validate Lua syntax (Neovim configs)
-        uses: actions/setup-go@v5
-        with:
-          go-version: "stable"
-      - run: |
-          go install github.com/mfenner/luacheck@latest || true
-          # Use luac for syntax validation (available on ubuntu-latest)
+        run: |
           find src/nvim -name "*.lua" -exec luac -p {} \;
-          find nvim -name "*.lua" -exec luac -p {} \;
 
       - name: Validate TOML syntax (Alacritty config)
         run: |
-          pip install toml-validator --quiet
           python -c "import tomllib; tomllib.load(open('src/alacritty/alacritty.toml', 'rb'))"
-          python -c "import tomllib; tomllib.load(open('alacritty/alacritty.toml', 'rb'))"
 
       - name: Validate tmux config syntax
         run: |
           sudo apt-get install -y tmux > /dev/null 2>&1
           tmux -f src/tmux/.tmux.conf start-server \; kill-server 2>&1 || true
-          tmux -f .tmux.conf start-server \; kill-server 2>&1 || true
-
-  sync-check:
-    name: Check src/ and root configs are in sync
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-
-      - name: Verify configs match
-        run: |
-          echo "Checking tmux..."
-          diff .tmux.conf src/tmux/.tmux.conf
-
-          echo "Checking alacritty..."
-          diff alacritty/alacritty.toml src/alacritty/alacritty.toml
-
-          echo "Checking i3..."
-          diff i3/config src/i3/config
-
-          echo "Checking nvim/init.lua..."
-          diff nvim/init.lua src/nvim/init.lua
-
-          echo "Checking nvim/lua/..."
-          diff -r nvim/lua src/nvim/lua
-
-          echo "✓ All configs in sync"
