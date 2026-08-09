@@ -255,53 +255,13 @@ Detailed per-component documentation is available in the [`docs/`](docs/) direct
 - [`docs/neovim.md`](docs/neovim.md) — Plugin list, LSP configuration, and keybinding reference
 - [`docs/tmux.md`](docs/tmux.md) — Session workflow, keybindings, and theme details
 - [`docs/alacritty.md`](docs/alacritty.md) — Configuration options and theming
+- [`docs/credits.md`](docs/credits.md) — Tools, plugins, themes, and fonts used
 
 ---
 
 ## Credits
 
-This configuration builds on the work of many open-source projects:
-
-### Core Tools
-
-- [i3](https://i3wm.org/) — Tiling window manager
-- [Neovim](https://neovim.io/) — Hyperextensible text editor
-- [tmux](https://github.com/tmux/tmux) — Terminal multiplexer
-- [Alacritty](https://alacritty.org/) — GPU-accelerated terminal emulator
-- [picom](https://github.com/yshui/picom) — Compositor for X11
-- [dunst](https://dunst-project.org/) — Lightweight notification daemon
-- [rofi](https://github.com/davatorium/rofi) — Application launcher
-
-### Neovim Plugins
-
-- [folke/lazy.nvim](https://github.com/folke/lazy.nvim) — Plugin manager
-- [neovim/nvim-lspconfig](https://github.com/neovim/nvim-lspconfig) — LSP configurations
-- [mason-org/mason.nvim](https://github.com/mason-org/mason.nvim) — LSP/tool installer
-- [saghen/blink.cmp](https://github.com/saghen/blink.cmp) — Autocompletion
-- [L3MON4D3/LuaSnip](https://github.com/L3MON4D3/LuaSnip) — Snippet engine
-- [nvim-telescope/telescope.nvim](https://github.com/nvim-telescope/telescope.nvim) — Fuzzy finder
-- [nvim-neo-tree/neo-tree.nvim](https://github.com/nvim-neo-tree/neo-tree.nvim) — File explorer
-- [nvim-treesitter/nvim-treesitter](https://github.com/nvim-treesitter/nvim-treesitter) — Syntax highlighting
-- [nvim-lualine/lualine.nvim](https://github.com/nvim-lualine/lualine.nvim) — Statusline
-- [akinsho/bufferline.nvim](https://github.com/akinsho/bufferline.nvim) — Buffer tabs
-- [akinsho/toggleterm.nvim](https://github.com/akinsho/toggleterm.nvim) — Terminal integration
-- [stevearc/conform.nvim](https://github.com/stevearc/conform.nvim) — Formatter
-- [mfussenegger/nvim-lint](https://github.com/mfussenegger/nvim-lint) — Linter
-- [folke/trouble.nvim](https://github.com/folke/trouble.nvim) — Diagnostics list
-- [christoomey/vim-tmux-navigator](https://github.com/christoomey/vim-tmux-navigator) — Seamless tmux/vim navigation
-- [supermaven-inc/supermaven-nvim](https://github.com/supermaven-inc/supermaven-nvim) — AI completions
-- [rcarriga/nvim-notify](https://github.com/rcarriga/nvim-notify) — Notification UI
-- [nvimdev/dashboard-nvim](https://github.com/nvimdev/dashboard-nvim) — Startup dashboard
-- [iamcco/markdown-preview.nvim](https://github.com/iamcco/markdown-preview.nvim) — Markdown preview
-- [windwp/nvim-autopairs](https://github.com/windwp/nvim-autopairs) — Auto-close brackets
-- [lukas-reineke/indent-blankline.nvim](https://github.com/lukas-reineke/indent-blankline.nvim) — Indentation guides
-
-### Themes & Fonts
-
-- [Tokyo Night](https://github.com/enkia/tokyo-night-vscode-theme) — Color scheme
-- [alacritty-theme](https://github.com/alacritty/alacritty-theme) — Alacritty theme collection
-- [FiraCode Nerd Font](https://github.com/ryanoasis/nerd-fonts) — Primary monospace font
-- [CaskaydiaCove Nerd Font](https://github.com/ryanoasis/nerd-fonts) — Bar font
+This configuration builds on the work of many open-source projects. See [`docs/credits.md`](docs/credits.md) for the full list of tools, plugins, themes, and fonts used.
 
 ---
 
