@@ -11,6 +11,12 @@
 Thumbs.db
 .directory
 
+# Root-level config directories (source of truth is src/)
+/i3/
+/nvim/
+/alacritty/
+/.tmux.conf
+
 # Nvim
 src/nvim/lazy-lock.json
 src/nvim/plugin/
