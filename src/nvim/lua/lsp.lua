@@ -31,6 +31,7 @@ end
 -- Lua
 vim.lsp.config("lua_ls", {
 	on_attach = on_attach,
+	filetypes = { "lua" },
 	settings = {
 		Lua = {
 			diagnostics = { globals = { "vim" } },
@@ -41,16 +42,19 @@ vim.lsp.config("lua_ls", {
 -- Python
 vim.lsp.config("pyright", {
 	on_attach = on_attach,
+	filetypes = { "python" },
 })
 
 -- TypeScript / JavaScript
 vim.lsp.config("ts_ls", {
 	on_attach = on_attach,
+	filetypes = { "javascript", "javascriptreact", "typescript", "typescriptreact" },
 })
 
 -- Go
 vim.lsp.config("gopls", {
 	on_attach = on_attach,
+	filetypes = { "go", "gomod", "gowork", "gotmpl" },
 	settings = {
 		gopls = {
 			analyses = {
@@ -64,17 +68,20 @@ vim.lsp.config("gopls", {
 -- C / C++
 vim.lsp.config("clangd", {
 	on_attach = on_attach,
+	filetypes = { "c", "cpp", "objc", "objcpp" },
 	cmd = { "clangd", "--background-index", "--clang-tidy" },
 })
 
 -- C#
 vim.lsp.config("omnisharp", {
 	on_attach = on_attach,
+	filetypes = { "cs" },
 })
 
 -- Rust
 vim.lsp.config("rust_analyzer", {
 	on_attach = on_attach,
+	filetypes = { "rust" },
 	settings = {
 		["rust-analyzer"] = {
 			checkOnSave = true,
@@ -88,21 +95,25 @@ vim.lsp.config("rust_analyzer", {
 -- HTML, CSS, & Javascript (ESLint)
 vim.lsp.config("eslint", {
 	on_attach = on_attach,
+	filetypes = { "javascript", "javascriptreact", "typescript", "typescriptreact" },
 })
 
 -- Tailwind CSS
 vim.lsp.config("tailwindcss", {
 	on_attach = on_attach,
+	filetypes = { "html", "css", "javascriptreact", "typescriptreact", "svelte", "vue" },
 })
 
 -- PHP
 vim.lsp.config("intelephense", {
 	on_attach = on_attach,
+	filetypes = { "php" },
 })
 
 -- Django
 vim.lsp.config("djlsp", {
 	on_attach = on_attach,
+	filetypes = { "python" },
 })
 
 vim.lsp.enable({

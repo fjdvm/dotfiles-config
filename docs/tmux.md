@@ -6,7 +6,7 @@ Terminal multiplexer configured for a development workflow with Tokyo Night them
 
 ## Keybindings
 
-Prefix: **Ctrl+j** (secondary: Ctrl+f)
+Prefix: **Ctrl+f**
 
 ### No-Prefix Bindings
 
@@ -14,6 +14,10 @@ These work without pressing the prefix key first:
 
 | Keybinding | Action |
 |---|---|
+| `Ctrl+h` | Navigate left (vim-tmux-navigator, seamless with Neovim) |
+| `Ctrl+j` | Navigate down (vim-tmux-navigator) |
+| `Ctrl+k` | Navigate up (vim-tmux-navigator) |
+| `Ctrl+l` | Navigate right (vim-tmux-navigator) |
 | `Alt+h` | Select pane left |
 | `Alt+j` | Select pane down |
 | `Alt+k` | Select pane up |
@@ -23,11 +27,12 @@ These work without pressing the prefix key first:
 
 ### Prefix Bindings
 
-Press `Ctrl+j` then the key:
+Press `Ctrl+f` then the key:
 
 | Keybinding | Action |
 |---|---|
-| `Ctrl+v` | Split vertically (current directory) |
+| `Ctrl+v` | Split horizontal / side-by-side (current directory) |
+| `Ctrl+b` | Split vertical / top-bottom (current directory) |
 | `c` | New window (current directory) |
 | `Ctrl+c` | Choose window |
 | `Ctrl+k` | Kill window |
@@ -79,7 +84,7 @@ Position: **top**
 
 ## Integration with Neovim
 
-The `Alt+h/j/k/l` bindings work with the `vim-tmux-navigator` Neovim plugin. When inside Neovim, these keys navigate between Neovim splits. When at the edge of a Neovim split, they seamlessly move to the adjacent tmux pane.
+The `Ctrl+h/j/k/l` bindings work with the `vim-tmux-navigator` Neovim plugin. When inside Neovim, these keys navigate between Neovim splits. When at the edge of a Neovim split, they seamlessly move to the adjacent tmux pane. The tmux config detects whether the active pane is running Neovim and routes keys accordingly.
 
 ---
 
@@ -100,6 +105,6 @@ The `Alt+h/j/k/l` bindings work with the `vim-tmux-navigator` Neovim plugin. Whe
 
 1. Open Alacritty — tmux session starts automatically
 2. `Alt+q/w` to switch between windows
-3. `prefix + Ctrl+v` to split panes
-4. `Alt+h/j/k/l` to navigate panes (crosses into Neovim seamlessly)
+3. `prefix + Ctrl+v` to split panes side-by-side, `prefix + Ctrl+b` to split top-bottom
+4. `Ctrl+h/j/k/l` to navigate panes (crosses into Neovim seamlessly)
 5. Close terminal — session is destroyed automatically

@@ -49,6 +49,7 @@ exec --no-startup-id dunst
 
 # Network manager tray applet
 exec --no-startup-id nm-applet
+exec --no-startup-id blueman-applet
 
 # PolicyKit agent (for GUI privilege escalation prompts)
 exec --no-startup-id /usr/lib/policykit-1-gnome/polkit-gnome-authentication-agent-1
@@ -238,3 +239,10 @@ bar {
         urgent_workspace   $urgent   $urgent   $fg
     }
 }
+
+# Screenshot & screen recording menu
+bindsym $mod+Shift+s exec --no-startup-id ~/.local/bin/capture-menu
+
+# ─── Power Profile Switcher (rofi menu) ──────────────────────────────────────
+# mod+Shift+p: Open power profile switcher
+bindsym $mod+Shift+p exec --no-startup-id ~/.local/bin/power-menu

@@ -113,7 +113,27 @@ Target pane is identified by title (default: `"agent"`). Change with `:let g:tmu
 |---|---|
 | `Ctrl+Shift+'` | Format buffer (manual) |
 
-Format-on-save is enabled by default (except for C/C++).
+Format-on-save is enabled by default (except for C/C++). A 3-second timeout prevents hangs if a formatter is unresponsive.
+
+### Clipboard
+
+System clipboard is accessed explicitly (not automatic) to avoid X11 hangs:
+
+| Keybinding | Action |
+|---|---|
+| `<leader>y` | Yank to system clipboard |
+| `<leader>Y` | Yank line to system clipboard |
+| `<leader>p` | Paste from system clipboard |
+| `<leader>P` | Paste before from system clipboard |
+
+### AI Completions (Supermaven)
+
+| Keybinding | Action |
+|---|---|
+| `Ctrl+y` | Accept AI suggestion |
+| `Ctrl+j` | Accept next word |
+| `Ctrl+]` | Dismiss suggestion |
+| `:SupermavenToggle` | Toggle AI completions on/off |
 
 ### Markdown
 
@@ -126,22 +146,24 @@ Format-on-save is enabled by default (except for C/C++).
 
 ## LSP Servers
 
-| Server | Language |
-|---|---|
-| lua_ls | Lua |
-| pyright | Python |
-| ruff | Python (linting/formatting) |
-| ts_ls | TypeScript / JavaScript |
-| eslint | JS/TS linting |
-| gopls | Go |
-| clangd | C / C++ |
-| omnisharp | C# |
-| rust_analyzer | Rust |
-| tailwindcss | Tailwind CSS |
-| intelephense | PHP |
-| djlsp | Django |
+Each server is scoped to its relevant filetypes and only starts when you open a matching file:
 
-Servers are installed automatically via mason-lspconfig.
+| Server | Language | Filetypes |
+|---|---|---|
+| lua_ls | Lua | `lua` |
+| pyright | Python | `python` |
+| ruff | Python (linting/formatting) | `python` |
+| ts_ls | TypeScript / JavaScript | `javascript`, `javascriptreact`, `typescript`, `typescriptreact` |
+| eslint | JS/TS linting | `javascript`, `javascriptreact`, `typescript`, `typescriptreact` |
+| gopls | Go | `go`, `gomod`, `gowork`, `gotmpl` |
+| clangd | C / C++ | `c`, `cpp`, `objc`, `objcpp` |
+| omnisharp | C# | `cs` |
+| rust_analyzer | Rust | `rust` |
+| tailwindcss | Tailwind CSS | `html`, `css`, `javascriptreact`, `typescriptreact`, `svelte`, `vue` |
+| intelephense | PHP | `php` |
+| djlsp | Django | `python` |
+
+Servers are installed automatically via mason-lspconfig. Note: `omnisharp` requires a `.csproj`/`.sln` and `rust_analyzer` requires a `Cargo.toml` to provide completions.
 
 ---
 
@@ -177,11 +199,12 @@ Linting runs on BufReadPost, BufWritePost, and InsertLeave.
 | lazy.nvim | Plugin manager |
 | blink.cmp | Autocompletion |
 | LuaSnip | Snippet engine |
+| supermaven-nvim | AI code completions (inline ghost text) |
 | mason.nvim | LSP/tool installer |
 | mason-lspconfig.nvim | Mason-LSP bridge |
 | mason-tool-installer.nvim | Auto-install formatters/linters |
 | nvim-lspconfig | LSP configuration |
-| conform.nvim | Formatting |
+| conform.nvim | Formatting (with 3s timeout) |
 | nvim-lint | Linting |
 | neo-tree.nvim | File explorer |
 | telescope.nvim | Fuzzy finder |
@@ -195,7 +218,6 @@ Linting runs on BufReadPost, BufWritePost, and InsertLeave.
 | nvim-autopairs | Auto-close brackets |
 | indent-blankline.nvim | Indentation guides |
 | dashboard-nvim | Startup screen |
-| nvim-notify | Notification UI |
 | markdown-preview.nvim | Browser markdown preview |
 | nvim-web-devicons | File type icons |
 | nvim-lsp-file-operations | LSP-aware file operations |
@@ -209,3 +231,7 @@ Linting runs on BufReadPost, BufWritePost, and InsertLeave.
 - **Transparency module**: Clears background highlights on all UI elements so the terminal's opacity setting shows through.
 - **blink.cmp over nvim-cmp**: Newer, faster, simpler API with built-in ghost text and signature help.
 - **No colorscheme plugin**: Colors come from the terminal emulator's palette, reducing plugin count and ensuring consistency across tmux splits.
+- **swapfile = false**: Avoids stale swap file accumulation when sessions are killed. `undofile = true` provides persistent undo history as a safety net.
+- **Explicit clipboard**: System clipboard is not automatic (`unnamedplus` disabled) because X11 clipboard operations can hang in tmux when the display server is unavailable. Use `<leader>y`/`<leader>p` for explicit clipboard access.
+- **Filetype-scoped LSPs**: Each language server only starts for its relevant filetypes, preventing heavy servers (OmniSharp, tailwindcss) from consuming resources on unrelated files.
+- **Format timeout**: conform.nvim has a 3-second timeout to prevent editor hangs if a formatter is unresponsive.

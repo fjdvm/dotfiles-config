@@ -66,3 +66,9 @@ end, { desc = 'Send visual selection to tmux pane' })
 
 -- Markdown preview toggle (fallback for terminals that don't support Ctrl+Shift+V)
 vim.keymap.set('n', '<leader>md', '<cmd>MarkdownPreviewToggle<cr>', { desc = 'Markdown preview toggle' })
+
+-- Clipboard (explicit, avoids X11 hangs)
+vim.keymap.set({"n", "v"}, "<leader>y", '"+y', { desc = "Yank to clipboard" })
+vim.keymap.set("n", "<leader>Y", '"+Y', { desc = "Yank line to clipboard" })
+vim.keymap.set({"n", "v"}, "<leader>p", '"+p', { desc = "Paste from clipboard" })
+vim.keymap.set({"n", "v"}, "<leader>P", '"+P', { desc = "Paste before from clipboard" })

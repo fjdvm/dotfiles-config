@@ -50,6 +50,8 @@ dotfiles/
 │   │   ├── install.sh
 │   │   ├── lock.sh
 │   │   ├── lightdm-gtk-greeter.conf
+│   │   ├── scripts/
+│   │   │   └── capture-menu
 │   │   ├── dunst/
 │   │   │   └── dunstrc
 │   │   ├── i3status/
@@ -79,8 +81,8 @@ dotfiles/
 │   │           ├── markdown-preview.lua
 │   │           ├── mason-lspconfig.lua
 │   │           ├── neotree.lua
-│   │           ├── notify.lua
 │   │           ├── nvim-autopairs.lua
+│   │           ├── supermaven.lua
 │   │           ├── telescope.lua
 │   │           ├── toggleterm.lua
 │   │           ├── treesitter.lua
@@ -120,25 +122,30 @@ Tiling window manager with a minimal 3-workspace setup:
 - **Navigation**: Vim-style `h/j/k/l`
 - **Launcher**: Rofi (`mod+d`)
 - **Lock screen**: Blurred screenshot via i3lock (`mod+Shift+x`)
+- **Capture menu**: Screenshot & screen recording via rofi (`mod+Shift+s`)
 - **Gaps**: 8px inner, 4px outer with rounded corners (picom)
 - **Notifications**: Dunst with Yaru-blue-dark styling
 - **Status bar**: i3status with battery, Wi-Fi, CPU, memory, volume, date/time
 - **Compositor**: Picom with fading, shadows, and transparency
+- **Video playback**: mpv for instant recording review
 - Includes `install.sh` for automated package installation on Ubuntu/Debian
 
 ### Neovim
 
 Modern Lua-based configuration using lazy.nvim as the plugin manager:
 
-- **LSP support**: Lua, Python, TypeScript, Go, Rust, C/C++, C#, PHP, Django
+- **LSP support**: Lua, Python, TypeScript, Go, Rust, C/C++, C#, PHP, Django (filetype-scoped, only starts relevant servers)
+- **AI completions**: Supermaven (inline ghost text, toggleable with `:SupermavenToggle`)
 - **Autocompletion**: blink.cmp with LuaSnip
-- **Formatting**: conform.nvim (Prettier, Black, gofmt, stylua, clang-format, rustfmt)
+- **Formatting**: conform.nvim with 3s timeout (Prettier, Black, gofmt, stylua, clang-format, rustfmt)
 - **Linting**: nvim-lint (Ruff, golangci-lint)
 - **File explorer**: Neo-tree (left panel)
 - **Fuzzy finder**: Telescope
 - **Git integration**: lualine branch/diff display
 - **Terminal**: ToggleTerm (vertical split)
 - **tmux integration**: vim-tmux-navigator + custom send-to-pane keymaps
+- **Clipboard**: Explicit `<leader>y`/`<leader>p` (avoids X11 hangs)
+- **Swap/Undo**: Swap disabled, persistent undo enabled
 - **Transparency**: Background cleared for terminal opacity passthrough
 - **Dashboard**: Custom ASCII art startup screen
 
@@ -146,8 +153,10 @@ Modern Lua-based configuration using lazy.nvim as the plugin manager:
 
 Terminal multiplexer configured for development workflows:
 
-- **Prefix**: `C-j` (secondary: `C-f`)
-- **Pane navigation**: `Alt+h/j/k/l` (no prefix, integrates with vim-tmux-navigator)
+- **Prefix**: `C-f`
+- **Pane navigation**: `Ctrl+h/j/k/l` (no prefix, vim-tmux-navigator — seamless with Neovim splits)
+- **Pane navigation (alt)**: `Alt+h/j/k/l` (no prefix, direct tmux)
+- **Splits**: `prefix + Ctrl+v` (side-by-side), `prefix + Ctrl+b` (top-bottom)
 - **Window switching**: `Alt+q` / `Alt+w`
 - **Theme**: Tokyo Night (matches Alacritty and Neovim)
 - **Status bar**: Top position with session name, host, and date/time
@@ -169,6 +178,9 @@ Terminal multiplexer configured for development workflows:
 | [rofi](https://github.com/davatorium/rofi) | Application launcher |
 | [feh](https://feh.finalrewind.org/) | Wallpaper |
 | [flameshot](https://flameshot.org/) | Screenshots |
+| [scrot](https://github.com/resber/scrot) | Screenshots (capture-menu) |
+| [mpv](https://mpv.io/) | Video playback (recording review) |
+| [ffmpeg](https://ffmpeg.org/) (static) | Screen recording |
 | [Neovim](https://neovim.io/) >= 0.10 | Text editor |
 | [tmux](https://github.com/tmux/tmux) >= 3.0 | Terminal multiplexer |
 | [Alacritty](https://alacritty.org/) | Terminal emulator |
@@ -201,6 +213,7 @@ ln -sf ~/dotfiles/src/alacritty/alacritty.toml ~/.config/alacritty/alacritty.tom
 ln -sf ~/dotfiles/src/i3/config ~/.config/i3/config
 ln -sf ~/dotfiles/src/i3/lock.sh ~/.config/i3/lock.sh
 ln -sf ~/dotfiles/src/i3/install.sh ~/.config/i3/install.sh
+ln -sf ~/dotfiles/src/i3/scripts/capture-menu ~/.local/bin/capture-menu
 ln -sf ~/dotfiles/src/i3/i3status/config ~/.config/i3status/config
 ln -sf ~/dotfiles/src/i3/picom/picom.conf ~/.config/picom/picom.conf
 ln -sf ~/dotfiles/src/i3/dunst/dunstrc ~/.config/dunst/dunstrc

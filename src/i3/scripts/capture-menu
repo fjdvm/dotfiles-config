@@ -1,0 +1,90 @@
+#!/bin/bash
+# Screen capture menu for i3 - screenshots & recording
+# Keybind: Super+Shift+S
+
+export LD_LIBRARY_PATH="$HOME/.local/lib${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}"
+
+SAVE_DIR="$HOME/Pictures/captures"
+RECORD_PID="/tmp/capture-record.pid"
+FFMPEG="$HOME/.local/bin/ffmpeg-static"
+mkdir -p "$SAVE_DIR"
+
+# Check if currently recording
+if [ -f "$RECORD_PID" ] && kill -0 "$(cat "$RECORD_PID")" 2>/dev/null; then
+    OPTIONS="⏹ Stop Recording"
+else
+    OPTIONS="📷 Screenshot (Fullscreen)
+📷 Screenshot (Region)
+📷 Screenshot (Window)
+🎬 Record (Fullscreen)
+🎬 Record (Region)
+▶️ Play Last Recording"
+fi
+
+CHOICE=$(echo "$OPTIONS" | rofi -dmenu -i -p "Capture" -theme-str 'window {width: 300px;}')
+
+[ -z "$CHOICE" ] && exit 0
+
+TIMESTAMP=$(date +%Y%m%d_%H%M%S)
+
+case "$CHOICE" in
+    *"Stop Recording"*)
+        kill -INT "$(cat "$RECORD_PID")" 2>/dev/null
+        sleep 1
+        LAST=$(ls -t "$SAVE_DIR"/recording_*.mp4 2>/dev/null | head -1)
+        rm -f "$RECORD_PID"
+        notify-send "⏹ Recording saved" "$LAST"
+        # Ask if user wants to play it
+        PLAY=$(echo -e "▶️ Play now\n❌ Close" | rofi -dmenu -i -p "Recording saved" -theme-str 'window {width: 250px;}')
+        if [[ "$PLAY" == *"Play now"* ]] && [ -n "$LAST" ]; then
+            mpv --force-window --title="Capture Playback" "$LAST" &
+        fi
+        ;;
+    *"Screenshot (Fullscreen)"*)
+        scrot "$SAVE_DIR/screenshot_$TIMESTAMP.png"
+        xclip -selection clipboard -t image/png < "$SAVE_DIR/screenshot_$TIMESTAMP.png"
+        notify-send "Screenshot saved" "$SAVE_DIR/screenshot_$TIMESTAMP.png"
+        ;;
+    *"Screenshot (Region)"*)
+        scrot -s -f "$SAVE_DIR/screenshot_$TIMESTAMP.png"
+        xclip -selection clipboard -t image/png < "$SAVE_DIR/screenshot_$TIMESTAMP.png"
+        notify-send "Screenshot saved & copied to clipboard"
+        ;;
+    *"Screenshot (Window)"*)
+        scrot -u "$SAVE_DIR/screenshot_$TIMESTAMP.png"
+        xclip -selection clipboard -t image/png < "$SAVE_DIR/screenshot_$TIMESTAMP.png"
+        notify-send "Screenshot saved & copied to clipboard"
+        ;;
+    *"Record (Fullscreen)"*)
+        RES=$(xdpyinfo | awk '/dimensions/{print $2}')
+        $FFMPEG -video_size "$RES" -framerate 30 -f x11grab -i :0.0 \
+            -c:v libx264 -preset ultrafast -crf 20 \
+            "$SAVE_DIR/recording_$TIMESTAMP.mp4" </dev/null &>/dev/null &
+        echo $! > "$RECORD_PID"
+        notify-send "🎬 Recording started" "Press Super+Shift+S to stop"
+        ;;
+    *"Record (Region)"*)
+        # Use slop if available, otherwise fall back to manual xdotool
+        if command -v slop &>/dev/null; then
+            read -r X Y W H < <(slop -f "%x %y %w %h")
+        else
+            notify-send "Select region" "Click and drag to select"
+            eval "$(xdotool selectwindow getwindowgeometry --shell)"
+            X=$X; Y=$Y; W=$WIDTH; H=$HEIGHT
+        fi
+        [ -z "$W" ] && exit 1
+        $FFMPEG -video_size "${W}x${H}" -framerate 30 -f x11grab -i ":0.0+${X},${Y}" \
+            -c:v libx264 -preset ultrafast -crf 20 \
+            "$SAVE_DIR/recording_$TIMESTAMP.mp4" </dev/null &>/dev/null &
+        echo $! > "$RECORD_PID"
+        notify-send "🎬 Recording region started" "Press Super+Shift+S to stop"
+        ;;
+    *"Play Last Recording"*)
+        LAST=$(ls -t "$SAVE_DIR"/recording_*.mp4 2>/dev/null | head -1)
+        if [ -n "$LAST" ]; then
+            mpv --force-window --title="Capture Playback" "$LAST" &
+        else
+            notify-send "No recordings found" "$SAVE_DIR"
+        fi
+        ;;
+esac
