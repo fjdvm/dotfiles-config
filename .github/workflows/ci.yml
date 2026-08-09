@@ -15,11 +15,13 @@ jobs:
 
       - name: Validate Lua syntax (Neovim configs)
         run: |
-          find src/nvim -name "*.lua" -exec luac -p {} \;
+          sudo apt-get update -qq
+          sudo apt-get install -y lua5.4 > /dev/null 2>&1
+          find src/nvim -name "*.lua" -exec luac5.4 -p {} \;
 
       - name: Validate TOML syntax (Alacritty config)
         run: |
-          python -c "import tomllib; tomllib.load(open('src/alacritty/alacritty.toml', 'rb'))"
+          python3 -c "import tomllib; tomllib.load(open('src/alacritty/alacritty.toml', 'rb'))"
 
       - name: Validate tmux config syntax
         run: |
