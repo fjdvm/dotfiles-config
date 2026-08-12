@@ -10,24 +10,22 @@ File: `src/alacritty/alacritty.toml`
 
 ### Color Scheme
 
-Tokyo Night imported from the [alacritty-themes](https://github.com/alacritty/alacritty-theme) collection:
+Rose Pine palette defined inline — no external theme import required. Pure black background (`#000000`) with Rose Pine foreground colors for a ThePrimeagen-style high-contrast transparent look.
 
 ```toml
-import = ["~/.config/alacritty/themes/themes/tokyo_night.toml"]
+[colors.primary]
+background = '#000000'
+foreground = '#e0def4'
 ```
 
-The theme repository must be cloned to `~/.config/alacritty/themes/`:
-
-```bash
-git clone https://github.com/alacritty/alacritty-theme ~/.config/alacritty/themes
-```
+No theme repository clone is needed. All colors are self-contained in `alacritty.toml`.
 
 ### Window
 
 | Option | Value | Description |
 |---|---|---|
 | `decorations` | `"None"` | No title bar — borderless window |
-| `opacity` | `0.85` | 85% opacity (background shows through) |
+| `opacity` | `0.75` | 75% opacity (high transparency, background shows through) |
 | `startup_mode` | `"Maximized"` | Opens maximized |
 | `dynamic_padding` | `true` | Auto-adjusts padding on resize |
 | `padding` | `x=10, y=10` | Inner padding in pixels |
@@ -47,6 +45,8 @@ The italic style is intentionally set to Regular — true italics are not used i
 
 - Shape: Block
 - Blinking: Off
+- Vi mode cursor: Block, no blinking
+- Cursor color: bright white (`#ffffff`) on black text (`#000000`)
 
 ### Shell
 
@@ -60,33 +60,33 @@ Each new Alacritty window launches its own tmux session. Combined with tmux's `d
 
 ---
 
-## Transparency
+## Color Palette (Rose Pine)
 
-The 85% opacity setting works with:
-- Picom compositor (handles the actual transparency rendering)
-- Neovim's transparency module (clears background highlights)
-- tmux theme (dark background at `#1a1b26` blends with opacity)
+The full Rose Pine palette is defined inline:
 
-Without picom running, the opacity setting has no visible effect.
+| Color | Normal | Bright |
+|---|---|---|
+| Black | `#26233a` | `#6e6a86` |
+| Red | `#eb6f92` | `#eb6f92` |
+| Green | `#31748f` | `#31748f` |
+| Yellow | `#f6c177` | `#f6c177` |
+| Blue | `#9ccfd8` | `#9ccfd8` |
+| Magenta | `#c4a7e7` | `#c4a7e7` |
+| Cyan | `#ebbcba` | `#ebbcba` |
+| White | `#e0def4` | `#e0def4` |
+
+Selection colors: foreground `#e0def4`, background `#403d52`.
 
 ---
 
-## Theme Installation
+## Transparency
 
-The alacritty-themes collection is referenced via import path but not included in this repository. Install it separately:
+The 75% opacity setting works with:
+- Picom compositor (handles the actual transparency rendering)
+- Neovim's Rose Pine colorscheme (`disable_background = true`) and transparency module (clears background highlights)
+- tmux theme (dark background blends with opacity)
 
-```bash
-mkdir -p ~/.config/alacritty
-git clone https://github.com/alacritty/alacritty-theme ~/.config/alacritty/themes
-```
-
-To change themes, modify the import path in `alacritty.toml`:
-
-```toml
-import = ["~/.config/alacritty/themes/themes/dracula.toml"]
-```
-
-Available themes are listed in the [alacritty-theme repository](https://github.com/alacritty/alacritty-theme).
+Without picom running, the opacity setting has no visible effect.
 
 ---
 

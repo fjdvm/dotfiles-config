@@ -1,14 +1,11 @@
-# Alacritty Configuration — IDE-like, theme-matched with Neovim (Tokyo Night Dark)
+# Alacritty Configuration — Black + transparent, rose-pine colorful (ThePrimeagen style)
 
-import = ["~/.config/alacritty/themes/themes/tokyo_night.toml"]
+# No theme import — we define colors inline with black background
 
 [window]
-# No title bar / header — clean borderless look.
-# Drag with: Super + Left-click anywhere on window
-# Resize with: Super + Right-click drag on window edge
 decorations = "None"
 dynamic_padding = true
-opacity = 0.85
+opacity = 0.75
 padding = { x = 10, y = 10 }
 resize_increments = true
 startup_mode = "Maximized"
@@ -28,11 +25,52 @@ style = "Bold"
 family = "FiraCode Nerd Font"
 style = "Regular"
 
+# Bright white block cursor — highly visible
 [cursor]
 style = { shape = "Block", blinking = "Off" }
 
-# Each new Alacritty window creates its own tmux session.
-# Sessions are destroyed automatically when the terminal is closed.
+[cursor.vi_mode_style]
+shape = "Block"
+blinking = "Off"
+
+# Rose-pine inspired colors with pure black background
+[colors.primary]
+background = '#000000'
+foreground = '#e0def4'
+
+[colors.cursor]
+text = '#000000'
+cursor = '#ffffff'
+
+[colors.vi_mode_cursor]
+text = '#000000'
+cursor = '#ffffff'
+
+[colors.selection]
+text = '#e0def4'
+background = '#403d52'
+
+# Rose-pine palette — vibrant & colorful
+[colors.normal]
+black   = '#26233a'
+red     = '#eb6f92'
+green   = '#31748f'
+yellow  = '#f6c177'
+blue    = '#9ccfd8'
+magenta = '#c4a7e7'
+cyan    = '#ebbcba'
+white   = '#e0def4'
+
+[colors.bright]
+black   = '#6e6a86'
+red     = '#eb6f92'
+green   = '#31748f'
+yellow  = '#f6c177'
+blue    = '#9ccfd8'
+magenta = '#c4a7e7'
+cyan    = '#ebbcba'
+white   = '#e0def4'
+
 [shell]
 program = "/usr/bin/tmux"
 args = ["new-session"]

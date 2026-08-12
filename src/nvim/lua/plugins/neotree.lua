@@ -20,11 +20,22 @@ return {
       },
       -- Colorful icons and indicators
       default_component_configs = {
+        indent = {
+          with_expanders = true,
+          expander_collapsed = "",
+          expander_expanded = "",
+          expander_highlight = "NeoTreeExpander",
+        },
         icon = {
           folder_closed = "",
           folder_open = "",
           folder_empty = "",
+          folder_empty_open = "",
           default = "",
+          highlight = "NeoTreeFileIcon",
+        },
+        name = {
+          highlight = "NeoTreeFileName",
         },
         git_status = {
           symbols = {

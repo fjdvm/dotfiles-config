@@ -1,69 +1,59 @@
--- Custom lualine theme that follows the nvim theme style.
--- Uses NONE backgrounds (transparent) to match the terminal-native look,
--- and inherits foreground colors from nvim highlight groups.
---
--- Since termguicolors=false, we use cterm color numbers/names.
-local function make_theme()
-  -- Helper: extract ctermfg from an existing highlight group
-  local function ctermfg_from(group, fallback)
-    local ok, hl = pcall(vim.api.nvim_get_hl, 0, { name = group, link = true })
-    if ok and hl and hl.ctermfg then
-      return hl.ctermfg
-    end
-    return fallback
-  end
-
-  local normal_fg = ctermfg_from("Normal", 7) -- white/light gray
-  local comment_fg = ctermfg_from("Comment", 8) -- gray
-  local statement_fg = ctermfg_from("Statement", 3) -- yellow
-  local constant_fg = ctermfg_from("Constant", 6) -- cyan
-  local special_fg = ctermfg_from("Special", 5) -- magenta
-
-  -- Lualine with termguicolors=false needs cterm-style color specs:
-  -- fg/bg as cterm color numbers, gui as style string
-  local theme = {
-    normal = {
-      a = { fg = statement_fg, bg = "NONE", gui = "bold" },
-      b = { fg = normal_fg, bg = "NONE" },
-      c = { fg = comment_fg, bg = "NONE" },
-    },
-    insert = {
-      a = { fg = constant_fg, bg = "NONE", gui = "bold" },
-      b = { fg = normal_fg, bg = "NONE" },
-      c = { fg = comment_fg, bg = "NONE" },
-    },
-    visual = {
-      a = { fg = special_fg, bg = "NONE", gui = "bold" },
-      b = { fg = normal_fg, bg = "NONE" },
-      c = { fg = comment_fg, bg = "NONE" },
-    },
-    replace = {
-      a = { fg = 1, bg = "NONE", gui = "bold" }, -- red
-      b = { fg = normal_fg, bg = "NONE" },
-      c = { fg = comment_fg, bg = "NONE" },
-    },
-    command = {
-      a = { fg = constant_fg, bg = "NONE", gui = "bold" },
-      b = { fg = normal_fg, bg = "NONE" },
-      c = { fg = comment_fg, bg = "NONE" },
-    },
-    inactive = {
-      a = { fg = comment_fg, bg = "NONE" },
-      b = { fg = comment_fg, bg = "NONE" },
-      c = { fg = comment_fg, bg = "NONE" },
-    },
-  }
-
-  return theme
-end
+-- Custom lualine theme — uses rose-pine colors with transparent backgrounds
+-- Matches the ThePrimeagen-style look with vibrant mode indicators.
 
 return {
   "nvim-lualine/lualine.nvim",
   dependencies = { "nvim-tree/nvim-web-devicons" },
   opts = function()
+    -- Rose-pine colors
+    local colors = {
+      love = "#eb6f92",    -- red/pink
+      gold = "#f6c177",    -- yellow/gold
+      rose = "#ebbcba",    -- rose/warm
+      pine = "#31748f",    -- teal
+      foam = "#9ccfd8",    -- cyan/blue
+      iris = "#c4a7e7",    -- purple
+      text = "#e0def4",    -- foreground
+      muted = "#6e6a86",   -- dim/gray
+      none = "NONE",
+    }
+
+    local theme = {
+      normal = {
+        a = { fg = colors.pine, bg = colors.none, gui = "bold" },
+        b = { fg = colors.text, bg = colors.none },
+        c = { fg = colors.muted, bg = colors.none },
+      },
+      insert = {
+        a = { fg = colors.foam, bg = colors.none, gui = "bold" },
+        b = { fg = colors.text, bg = colors.none },
+        c = { fg = colors.muted, bg = colors.none },
+      },
+      visual = {
+        a = { fg = colors.iris, bg = colors.none, gui = "bold" },
+        b = { fg = colors.text, bg = colors.none },
+        c = { fg = colors.muted, bg = colors.none },
+      },
+      replace = {
+        a = { fg = colors.love, bg = colors.none, gui = "bold" },
+        b = { fg = colors.text, bg = colors.none },
+        c = { fg = colors.muted, bg = colors.none },
+      },
+      command = {
+        a = { fg = colors.gold, bg = colors.none, gui = "bold" },
+        b = { fg = colors.text, bg = colors.none },
+        c = { fg = colors.muted, bg = colors.none },
+      },
+      inactive = {
+        a = { fg = colors.muted, bg = colors.none },
+        b = { fg = colors.muted, bg = colors.none },
+        c = { fg = colors.muted, bg = colors.none },
+      },
+    }
+
     return {
       options = {
-        theme = make_theme(),
+        theme = theme,
         component_separators = { left = "", right = "" },
         section_separators = { left = "", right = "" },
         globalstatus = true,

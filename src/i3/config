@@ -246,3 +246,9 @@ bindsym $mod+Shift+s exec --no-startup-id ~/.local/bin/capture-menu
 # ─── Power Profile Switcher (rofi menu) ──────────────────────────────────────
 # mod+Shift+p: Open power profile switcher
 bindsym $mod+Shift+p exec --no-startup-id ~/.local/bin/power-menu
+exec_always --no-startup-id picom
+exec_always --no-startup-id picom
+
+# Enable touchpad tap-to-click and natural scrolling
+exec --no-startup-id xinput set-prop "GXTP7863:00 27C6:01E0 Touchpad" "libinput Tapping Enabled" 1
+exec --no-startup-id xinput set-prop "GXTP7863:00 27C6:01E0 Touchpad" "libinput Natural Scrolling Enabled" 1

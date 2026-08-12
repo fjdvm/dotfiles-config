@@ -4,7 +4,7 @@ return {
   event = { "BufReadPost", "BufNewFile" },
   opts = {
     indent = {
-      char = "│",
+      char = "┊",
     },
     scope = {
       enabled = true,

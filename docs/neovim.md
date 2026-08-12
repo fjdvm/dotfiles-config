@@ -11,13 +11,14 @@ init.lua                    # Entry point — loads modules in order
 lua/
 ├── lsp.lua                 # LSP server configurations and on_attach keymaps
 ├── config/
-│   ├── options.lua         # Editor options (tabs, numbers, clipboard)
+│   ├── options.lua         # Editor options (tabs, numbers, clipboard, termguicolors)
 │   ├── keymaps.lua         # Global keymaps + tmux integration helpers
-│   ├── autocmds.lua        # Autocommands (yank highlight)
+│   ├── autocmds.lua        # Autocommands (yank highlight with flash effect)
 │   ├── filetypes.lua       # Custom filetype associations
 │   ├── lazy.lua            # Plugin manager bootstrap + setup
 │   └── transparency.lua    # Background clearing for terminal opacity
 └── plugins/                # One file per plugin (lazy.nvim spec)
+    └── colorscheme.lua     # Rose Pine theme configuration
 ```
 
 Load order: `options` -> `keymaps` -> `autocmds` -> `filetypes` -> `lsp` -> `lazy` (plugins) -> `transparency`.
@@ -130,7 +131,7 @@ System clipboard is accessed explicitly (not automatic) to avoid X11 hangs:
 
 | Keybinding | Action |
 |---|---|
-| `Ctrl+y` | Accept AI suggestion |
+| `Ctrl+l` | Accept AI suggestion |
 | `Ctrl+j` | Accept next word |
 | `Ctrl+]` | Dismiss suggestion |
 | `:SupermavenToggle` | Toggle AI completions on/off |
@@ -197,6 +198,7 @@ Linting runs on BufReadPost, BufWritePost, and InsertLeave.
 | Plugin | Purpose |
 |---|---|
 | lazy.nvim | Plugin manager |
+| rose-pine/neovim | Colorscheme (Rose Pine Moon variant) |
 | blink.cmp | Autocompletion |
 | LuaSnip | Snippet engine |
 | supermaven-nvim | AI code completions (inline ghost text) |
@@ -211,7 +213,7 @@ Linting runs on BufReadPost, BufWritePost, and InsertLeave.
 | telescope-fzf-native.nvim | FZF sorter for Telescope |
 | nvim-treesitter | Syntax highlighting |
 | bufferline.nvim | Tab/buffer bar |
-| lualine.nvim | Status line |
+| lualine.nvim | Status line (Rose Pine colors) |
 | trouble.nvim | Diagnostics list |
 | toggleterm.nvim | Integrated terminal |
 | vim-tmux-navigator | Vim/tmux pane navigation |
@@ -221,17 +223,20 @@ Linting runs on BufReadPost, BufWritePost, and InsertLeave.
 | markdown-preview.nvim | Browser markdown preview |
 | nvim-web-devicons | File type icons |
 | nvim-lsp-file-operations | LSP-aware file operations |
-| nvim-window-picker | Window selection for Neo-tree |
 
 ---
 
 ## Design Decisions
 
-- **termguicolors = false**: The terminal palette (Tokyo Night from Alacritty) is used directly, ensuring visual consistency without needing a Neovim colorscheme plugin.
-- **Transparency module**: Clears background highlights on all UI elements so the terminal's opacity setting shows through.
+- **termguicolors = true**: Enables 24-bit RGB colors in the terminal, required for the Rose Pine colorscheme to display correctly.
+- **Rose Pine colorscheme**: Moon variant with `disable_background = true` for full transparency. ThePrimeagen-style bold keywords, no italics.
+- **Transparency module**: Clears background highlights on all UI elements so the terminal's 75% opacity setting shows through. Adds custom highlights for cursor (white block), visual selection (white low-opacity blend), search (white blend), yank flash (yellow), and indentation guides (subtle rose-pine colors).
+- **guicursor**: Bright white block cursor in normal/visual/command mode, vertical bar in insert mode, horizontal bar in replace mode — all highly visible against transparent background.
+- **cursorline = true**: Cursor line enabled for better visibility (with transparent background via highlight override).
 - **blink.cmp over nvim-cmp**: Newer, faster, simpler API with built-in ghost text and signature help.
-- **No colorscheme plugin**: Colors come from the terminal emulator's palette, reducing plugin count and ensuring consistency across tmux splits.
+- **Lualine with Rose Pine colors**: Custom theme using rose-pine palette directly (pine, foam, iris, love, gold) with transparent backgrounds.
 - **swapfile = false**: Avoids stale swap file accumulation when sessions are killed. `undofile = true` provides persistent undo history as a safety net.
 - **Explicit clipboard**: System clipboard is not automatic (`unnamedplus` disabled) because X11 clipboard operations can hang in tmux when the display server is unavailable. Use `<leader>y`/`<leader>p` for explicit clipboard access.
 - **Filetype-scoped LSPs**: Each language server only starts for its relevant filetypes, preventing heavy servers (OmniSharp, tailwindcss) from consuming resources on unrelated files.
 - **Format timeout**: conform.nvim has a 3-second timeout to prevent editor hangs if a formatter is unresponsive.
+- **Indent guides**: Thin `┊` character (instead of `│`) for subtler indentation visualization.

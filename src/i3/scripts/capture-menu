@@ -25,6 +25,9 @@ CHOICE=$(echo "$OPTIONS" | rofi -dmenu -i -p "Capture" -theme-str 'window {width
 
 [ -z "$CHOICE" ] && exit 0
 
+# Wait for rofi window to fully disappear (picom fade-out animation)
+sleep 0.3
+
 TIMESTAMP=$(date +%Y%m%d_%H%M%S)
 
 case "$CHOICE" in

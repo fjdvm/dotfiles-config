@@ -23,11 +23,15 @@ This configuration builds on the work of many open-source projects.
 | [i3lock](https://i3wm.org/i3lock/) | Screen locker |
 | [i3status](https://i3wm.org/i3status/) | Status bar |
 | [feh](https://feh.finalrewind.org/) | Wallpaper setter |
-| [flameshot](https://flameshot.org/) | Screenshots |
+| [flameshot](https://flameshot.org/) | Screenshots (interactive) |
 | [scrot](https://github.com/resber/scrot) | Screenshots (capture-menu) |
 | [mpv](https://mpv.io/) | Video playback |
 | [ffmpeg](https://ffmpeg.org/) | Screen recording |
+| [slop](https://github.com/naelstrof/slop) | Region selection for recording |
 | [xclip](https://github.com/astrand/xclip) | Clipboard integration |
+| [PipeWire](https://pipewire.org/) | Multimedia service (screen sharing) |
+| [xdg-desktop-portal](https://github.com/flatpak/xdg-desktop-portal) | Screen sharing portal |
+| [powerprofilesctl](https://gitlab.freedesktop.org/upower/power-profiles-daemon) | Power profile switching |
 
 ---
 
@@ -43,6 +47,7 @@ This configuration builds on the work of many open-source projects.
 | Plugin | Purpose |
 |--------|---------|
 | [folke/lazy.nvim](https://github.com/folke/lazy.nvim) | Plugin manager |
+| [rose-pine/neovim](https://github.com/rose-pine/neovim) | Colorscheme (Rose Pine Moon) |
 | [neovim/nvim-lspconfig](https://github.com/neovim/nvim-lspconfig) | LSP configurations |
 | [mason-org/mason.nvim](https://github.com/mason-org/mason.nvim) | LSP/tool installer |
 | [mason-org/mason-lspconfig.nvim](https://github.com/mason-org/mason-lspconfig.nvim) | Mason ↔ lspconfig bridge |
@@ -77,12 +82,12 @@ This configuration builds on the work of many open-source projects.
 
 ## Themes & Fonts
 
-[![Tokyo Night](https://img.shields.io/badge/Theme-Tokyo_Night-1a1b26)](https://github.com/enkia/tokyo-night-vscode-theme)
+[![Rose Pine](https://img.shields.io/badge/Theme-Rose_Pine-ebbcba)](https://rosepinetheme.com/)
 [![Nerd Fonts](https://img.shields.io/badge/Font-Nerd_Fonts-E0234E)](https://github.com/ryanoasis/nerd-fonts)
 
 | Resource | Purpose |
 |----------|---------|
-| [Tokyo Night](https://github.com/enkia/tokyo-night-vscode-theme) | Color scheme (used across all tools) |
-| [alacritty-theme](https://github.com/alacritty/alacritty-theme) | Alacritty theme collection |
+| [Rose Pine](https://rosepinetheme.com/) | Color scheme (Alacritty terminal colors + Neovim colorscheme) |
+| [Tokyo Night](https://github.com/enkia/tokyo-night-vscode-theme) | tmux status bar theme |
 | [FiraCode Nerd Font](https://github.com/ryanoasis/nerd-fonts) | Primary monospace font |
-| [CaskaydiaCove Nerd Font](https://github.com/ryanoasis/nerd-fonts) | i3/bar font |
+| [CaskaydiaCove Nerd Font](https://github.com/ryanoasis/nerd-fonts) | i3/bar/notification font |

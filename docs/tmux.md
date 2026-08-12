@@ -61,7 +61,7 @@ Enter copy mode with `prefix + [`.
 
 ## Theme
 
-Tokyo Night color palette matching Alacritty and Neovim:
+Tokyo Night color palette used for tmux status bar (the terminal colors themselves come from Alacritty's Rose Pine palette):
 
 | Element | Color |
 |---|---|

@@ -1,0 +1,45 @@
+#!/bin/bash
+# Power profile switcher for i3 using rofi + power-profiles-daemon
+# Keybind: Alt+Shift+p
+
+CURRENT=$(powerprofilesctl get)
+
+# Build menu with indicator for active profile
+OPTIONS=""
+for profile in performance balanced power-saver; do
+    if [ "$profile" = "$CURRENT" ]; then
+        MARKER="●"
+    else
+        MARKER="○"
+    fi
+    case "$profile" in
+        performance) OPTIONS+="🚀 $MARKER Performance\n" ;;
+        balanced)    OPTIONS+="⚖️  $MARKER Balanced\n" ;;
+        power-saver) OPTIONS+="🔋 $MARKER Power Saver\n" ;;
+    esac
+done
+
+# Add option to open full power statistics GUI
+OPTIONS+="📊 Power Statistics"
+
+CHOICE=$(echo -e "$OPTIONS" | rofi -dmenu -i -p "Power Profile [$CURRENT]" -theme-str 'window {width: 350px;}')
+
+[ -z "$CHOICE" ] && exit 0
+
+case "$CHOICE" in
+    *"Performance"*)
+        powerprofilesctl set performance
+        notify-send "🚀 Power Profile" "Switched to Performance"
+        ;;
+    *"Balanced"*)
+        powerprofilesctl set balanced
+        notify-send "⚖️ Power Profile" "Switched to Balanced"
+        ;;
+    *"Power Saver"*)
+        powerprofilesctl set power-saver
+        notify-send "🔋 Power Profile" "Switched to Power Saver"
+        ;;
+    *"Power Statistics"*)
+        gnome-power-statistics &
+        ;;
+esac

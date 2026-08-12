@@ -14,11 +14,17 @@ vim.opt.undofile = true
 vim.opt.ignorecase = true
 vim.opt.smartcase = true
 
--- Use terminal's native colors — no fixed colorscheme plugin.
--- termguicolors = false lets Neovim inherit the terminal palette.
-vim.opt.termguicolors = false
+-- Enable 24-bit RGB color in the TUI (required for rose-pine / gui colorschemes)
+vim.opt.termguicolors = true
 vim.opt.signcolumn = "yes"
 vim.opt.fillchars = { eob = " " }
 
 -- If no prettier config file is found, the formatter will not be used
 vim.g.lazyvim_prettier_needs_config = false
+
+-- Bright/light cursor — visible against dark/transparent background
+-- n-v-c: block cursor, i-ci-ve: vertical bar, r-cr-o: horizontal bar
+vim.opt.guicursor = "n-v-c:block-Cursor/lCursor,i-ci-ve:ver25-Cursor/lCursor,r-cr-o:hor20-Cursor/lCursor"
+
+-- Highlight cursor line for better visibility
+vim.opt.cursorline = true

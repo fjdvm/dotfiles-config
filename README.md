@@ -9,7 +9,7 @@
 
 # dotfiles
 
-Personal configuration files for a Linux development environment built around i3, Neovim, tmux, and Alacritty. Designed for a keyboard-driven, distraction-free workflow with a cohesive Tokyo Night color palette across all tools.
+Personal configuration files for a Linux development environment built around i3, Neovim, tmux, and Alacritty. Designed for a keyboard-driven, distraction-free workflow with a Rose Pine color palette, high transparency (75% opacity), and ThePrimeagen-inspired aesthetics.
 
 ---
 
@@ -30,12 +30,12 @@ Personal configuration files for a Linux development environment built around i3
 
 This repository contains the source configuration for a tightly integrated Linux desktop environment. Each component is configured to complement the others:
 
-- **Alacritty** launches tmux automatically on startup
+- **Alacritty** launches tmux automatically on startup with Rose Pine colors and 75% opacity
 - **tmux** provides session and window management with vim-style keybindings
-- **Neovim** integrates with tmux via `vim-tmux-navigator` for seamless pane navigation
-- **i3** manages workspaces and windows with minimal overhead
+- **Neovim** integrates with tmux via `vim-tmux-navigator` for seamless pane navigation, uses Rose Pine colorscheme with full transparency
+- **i3** manages workspaces and windows with minimal overhead, picom compositor for transparency and rounded corners
 
-The color scheme (Tokyo Night) and font (Nerd Fonts) are shared across all components for visual consistency.
+The color scheme (Rose Pine) is shared across Alacritty and Neovim. tmux uses Tokyo Night for its status bar. Fonts (Nerd Fonts) are shared across all components for visual consistency.
 
 ---
 
@@ -52,7 +52,8 @@ dotfiles/
 │   │   ├── lock.sh
 │   │   ├── lightdm-gtk-greeter.conf
 │   │   ├── scripts/
-│   │   │   └── capture-menu
+│   │   │   ├── capture-menu
+│   │   │   └── power-menu
 │   │   ├── dunst/
 │   │   │   └── dunstrc
 │   │   ├── i3status/
@@ -75,6 +76,7 @@ dotfiles/
 │   │           ├── autocomplete.lua
 │   │           ├── autoformatter.lua
 │   │           ├── bufferline.lua
+│   │           ├── colorscheme.lua
 │   │           ├── dashboard.lua
 │   │           ├── indent-blankline.lua
 │   │           ├── linting.lua
@@ -99,7 +101,8 @@ dotfiles/
 │   ├── i3.md
 │   ├── neovim.md
 │   ├── tmux.md
-│   └── alacritty.md
+│   ├── alacritty.md
+│   └── credits.md
 ├── .gitignore
 ├── LICENSE
 └── README.md
@@ -113,9 +116,11 @@ dotfiles/
 
 GPU-accelerated terminal emulator configured with:
 
-- Tokyo Night color scheme (imported from alacritty-themes)
+- Rose Pine color scheme (defined inline — no external theme import needed)
+- Pure black background (`#000000`) with Rose Pine foreground colors
 - FiraCode Nerd Font at 12pt
-- Borderless window with 85% opacity
+- Borderless window with 75% opacity (high transparency)
+- Bright white block cursor
 - Auto-launches tmux on startup (new session per window)
 - Maximized startup mode with dynamic padding
 
@@ -128,10 +133,13 @@ Tiling window manager with a minimal 3-workspace setup:
 - **Launcher**: Rofi (`mod+d`)
 - **Lock screen**: Blurred screenshot via i3lock (`mod+Shift+x`)
 - **Capture menu**: Screenshot & screen recording via rofi (`mod+Shift+s`)
+- **Power profiles**: Performance/balanced/power-saver switcher (`mod+Shift+p`)
 - **Gaps**: 8px inner, 4px outer with rounded corners (picom)
 - **Notifications**: Dunst with Yaru-blue-dark styling
 - **Status bar**: i3status with battery, Wi-Fi, CPU, memory, volume, date/time
-- **Compositor**: Picom with fading, shadows, and transparency
+- **Compositor**: Picom with fading, shadows, and transparency (autostarted)
+- **Touchpad**: Tap-to-click and natural scrolling via xinput at startup
+- **Screen sharing**: xdg-desktop-portal + PipeWire for browser-based screen share
 - **Video playback**: mpv for instant recording review
 - Includes `install.sh` for automated package installation on Ubuntu/Debian
 
@@ -139,20 +147,23 @@ Tiling window manager with a minimal 3-workspace setup:
 
 Modern Lua-based configuration using lazy.nvim as the plugin manager:
 
+- **Colorscheme**: Rose Pine (Moon variant, ThePrimeagen-style — bold keywords, no italics, full transparency)
+- **termguicolors = true**: 24-bit RGB for rich Rose Pine colors
 - **LSP support**: Lua, Python, TypeScript, Go, Rust, C/C++, C#, PHP, Django (filetype-scoped, only starts relevant servers)
-- **AI completions**: Supermaven (inline ghost text, toggleable with `:SupermavenToggle`)
+- **AI completions**: Supermaven (inline ghost text, `Ctrl+l` to accept, toggleable with `:SupermavenToggle`)
 - **Autocompletion**: blink.cmp with LuaSnip
 - **Formatting**: conform.nvim with 3s timeout (Prettier, Black, gofmt, stylua, clang-format, rustfmt)
 - **Linting**: nvim-lint (Ruff, golangci-lint)
-- **File explorer**: Neo-tree (left panel)
+- **File explorer**: Neo-tree (left panel, with tree expanders)
 - **Fuzzy finder**: Telescope
 - **Git integration**: lualine branch/diff display
 - **Terminal**: ToggleTerm (vertical split)
 - **tmux integration**: vim-tmux-navigator + custom send-to-pane keymaps
 - **Clipboard**: Explicit `<leader>y`/`<leader>p` (avoids X11 hangs)
 - **Swap/Undo**: Swap disabled, persistent undo enabled
-- **Transparency**: Background cleared for terminal opacity passthrough
+- **Transparency**: Full transparency module — clears all backgrounds, adds custom cursor/visual/search/yank highlights with blend effects
 - **Dashboard**: Custom ASCII art startup screen
+- **Lualine**: Custom Rose Pine themed statusline with transparent backgrounds
 
 ### tmux
 
@@ -163,7 +174,7 @@ Terminal multiplexer configured for development workflows:
 - **Pane navigation (alt)**: `Alt+h/j/k/l` (no prefix, direct tmux)
 - **Splits**: `prefix + Ctrl+v` (side-by-side), `prefix + Ctrl+b` (top-bottom)
 - **Window switching**: `Alt+q` / `Alt+w`
-- **Theme**: Tokyo Night (matches Alacritty and Neovim)
+- **Theme**: Tokyo Night (matches the dark aesthetic)
 - **Status bar**: Top position with session name, host, and date/time
 - **Auto-destroy**: Sessions destroyed when terminal closes
 - **Mouse**: Enabled for selection and scrolling
@@ -182,16 +193,21 @@ Terminal multiplexer configured for development workflows:
 | [dunst](https://dunst-project.org/) | Notifications |
 | [rofi](https://github.com/davatorium/rofi) | Application launcher |
 | [feh](https://feh.finalrewind.org/) | Wallpaper |
-| [flameshot](https://flameshot.org/) | Screenshots |
+| [flameshot](https://flameshot.org/) | Screenshots (interactive) |
 | [scrot](https://github.com/resber/scrot) | Screenshots (capture-menu) |
 | [mpv](https://mpv.io/) | Video playback (recording review) |
 | [ffmpeg](https://ffmpeg.org/) (static) | Screen recording |
+| [slop](https://github.com/naelstrof/slop) | Region selection (optional, for capture-menu) |
+| [xdg-desktop-portal-gtk](https://github.com/flatpak/xdg-desktop-portal-gtk) | Screen sharing |
+| [PipeWire](https://pipewire.org/) | Multimedia service (screen sharing) |
+| [power-profiles-daemon](https://gitlab.freedesktop.org/upower/power-profiles-daemon) | Power profile switching |
 | [Neovim](https://neovim.io/) >= 0.10 | Text editor |
 | [tmux](https://github.com/tmux/tmux) >= 3.0 | Terminal multiplexer |
 | [Alacritty](https://alacritty.org/) | Terminal emulator |
 | [FiraCode Nerd Font](https://www.nerdfonts.com/) | Primary font |
 | [CaskaydiaCove Nerd Font](https://www.nerdfonts.com/) | i3/bar font |
 | [xclip](https://github.com/astrand/xclip) | Clipboard integration |
+| [xinput](https://www.x.org/) | Touchpad configuration |
 | [Node.js](https://nodejs.org/) | Markdown preview plugin |
 
 For a quick installation of i3-related packages on Ubuntu/Debian:
@@ -212,6 +228,7 @@ git clone https://github.com/fjdvm/dotfiles-config.git ~/dotfiles
 
 ```bash
 # Alacritty
+mkdir -p ~/.config/alacritty
 ln -sf ~/dotfiles/src/alacritty/alacritty.toml ~/.config/alacritty/alacritty.toml
 
 # i3
@@ -219,6 +236,7 @@ ln -sf ~/dotfiles/src/i3/config ~/.config/i3/config
 ln -sf ~/dotfiles/src/i3/lock.sh ~/.config/i3/lock.sh
 ln -sf ~/dotfiles/src/i3/install.sh ~/.config/i3/install.sh
 ln -sf ~/dotfiles/src/i3/scripts/capture-menu ~/.local/bin/capture-menu
+ln -sf ~/dotfiles/src/i3/scripts/power-menu ~/.local/bin/power-menu
 ln -sf ~/dotfiles/src/i3/i3status/config ~/.config/i3status/config
 ln -sf ~/dotfiles/src/i3/picom/picom.conf ~/.config/picom/picom.conf
 ln -sf ~/dotfiles/src/i3/dunst/dunstrc ~/.config/dunst/dunstrc
@@ -251,10 +269,10 @@ tmux source-file ~/.tmux.conf
 
 Detailed per-component documentation is available in the [`docs/`](docs/) directory:
 
-- [`docs/i3.md`](docs/i3.md) — i3 keybindings, workspace layout, and companion services
-- [`docs/neovim.md`](docs/neovim.md) — Plugin list, LSP configuration, and keybinding reference
+- [`docs/i3.md`](docs/i3.md) — i3 keybindings, workspace layout, touchpad, capture menu, power profiles, screen sharing, and companion services
+- [`docs/neovim.md`](docs/neovim.md) — Plugin list, LSP configuration, Rose Pine theme, and keybinding reference
 - [`docs/tmux.md`](docs/tmux.md) — Session workflow, keybindings, and theme details
-- [`docs/alacritty.md`](docs/alacritty.md) — Configuration options and theming
+- [`docs/alacritty.md`](docs/alacritty.md) — Configuration options, Rose Pine palette, and transparency
 - [`docs/credits.md`](docs/credits.md) — Tools, plugins, themes, and fonts used
 
 ---
