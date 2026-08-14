@@ -1,39 +1,44 @@
-site_name: Dotfiles Documentation
+site_name: dotfiles
 site_description: Personal Linux dev environment — i3 + Neovim + tmux + Alacritty
+site_author: fjdvm
 site_url: https://fjdvm.github.io/dotfiles-config/
 repo_url: https://github.com/fjdvm/dotfiles-config
 repo_name: fjdvm/dotfiles-config
 
 theme:
   name: material
+  custom_dir: docs/overrides
   palette:
-    - scheme: slate
-      primary: deep purple
-      accent: purple
-      toggle:
-        icon: material/brightness-4
-        name: Switch to light mode
     - scheme: default
-      primary: deep purple
-      accent: purple
+      primary: white
+      accent: blue grey
       toggle:
         icon: material/brightness-7
         name: Switch to dark mode
+    - scheme: slate
+      primary: black
+      accent: blue grey
+      toggle:
+        icon: material/brightness-4
+        name: Switch to light mode
   font:
-    text: Inter
-    code: Fira Code
+    text: SF Pro Display, Inter, -apple-system, BlinkMacSystemFont, sans-serif
+    code: SF Mono, Fira Code, monospace
   features:
     - navigation.instant
     - navigation.tracking
     - navigation.sections
-    - navigation.expand
     - navigation.top
+    - navigation.footer
     - search.highlight
     - search.suggest
     - content.code.copy
+    - content.code.annotate
     - toc.follow
+    - header.autohide
   icon:
     repo: fontawesome/brands/github
+    logo: material/code-braces
 
 nav:
   - Home: index.md
@@ -50,6 +55,8 @@ nav:
 markdown_extensions:
   - pymdownx.highlight:
       anchor_linenums: true
+      line_spans: __span
+      pygments_lang_class: true
   - pymdownx.superfences
   - pymdownx.tabbed:
       alternate_style: true
@@ -69,3 +76,8 @@ extra:
   social:
     - icon: fontawesome/brands/github
       link: https://github.com/fjdvm
+      name: fjdvm on GitHub
+  generator: false
+
+extra_css:
+  - stylesheets/extra.css
