@@ -89,6 +89,8 @@ bindsym $mod+Return exec alacritty
 # mod+d: Open rofi application launcher
 bindsym $mod+d exec --no-startup-id "rofi -show drun"
 
+
+
 # ─── Window Management ───────────────────────────────────────────────────────
 # mod+Shift+q: Kill (close) the focused window
 bindsym $mod+Shift+q kill
@@ -211,6 +213,12 @@ bindsym XF86MonBrightnessUp exec --no-startup-id brightnessctl set +10%
 # XF86MonBrightnessDown: Decrease brightness by 10%
 bindsym XF86MonBrightnessDown exec --no-startup-id brightnessctl set 10%-
 
+# ─── Scratchpad (floating toggle terminal) ────────────────────────────────────
+# mod+Shift+minus: Move focused window to scratchpad (hide it)
+bindsym $mod+Shift+minus move scratchpad
+# mod+minus: Show/hide scratchpad window
+bindsym $mod+minus scratchpad show
+
 # ─── i3 Management ───────────────────────────────────────────────────────────
 # mod+Shift+c: Reload i3 config in place
 bindsym $mod+Shift+c reload
@@ -246,8 +254,6 @@ bindsym $mod+Shift+s exec --no-startup-id ~/.local/bin/capture-menu
 # ─── Power Profile Switcher (rofi menu) ──────────────────────────────────────
 # mod+Shift+p: Open power profile switcher
 bindsym $mod+Shift+p exec --no-startup-id ~/.local/bin/power-menu
-exec_always --no-startup-id picom
-exec_always --no-startup-id picom
 
 # Enable touchpad tap-to-click and natural scrolling
 exec --no-startup-id xinput set-prop "GXTP7863:00 27C6:01E0 Touchpad" "libinput Tapping Enabled" 1

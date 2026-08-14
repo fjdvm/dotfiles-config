@@ -1,0 +1,15 @@
+#!/usr/bin/env bash
+# tmux-sessionizer — fuzzy-find a project and open/switch to its tmux session
+
+export PATH="/home/linuxbrew/.linuxbrew/bin:$PATH"
+
+selected=$(find ~/workspace -mindepth 1 -maxdepth 1 -type d | fzf --reverse)
+[[ -z "$selected" ]] && exit 0
+
+name=$(basename "$selected" | tr '.' '_')
+
+if ! tmux has-session -t "$name" 2>/dev/null; then
+    tmux new-session -d -s "$name" -c "$selected"
+fi
+
+tmux switch-client -t "$name"

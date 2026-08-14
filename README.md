@@ -78,6 +78,9 @@ dotfiles/
 │   │           ├── bufferline.lua
 │   │           ├── colorscheme.lua
 │   │           ├── dashboard.lua
+│   │           ├── flash.lua
+│   │           ├── gitsigns.lua
+│   │           ├── harpoon.lua
 │   │           ├── indent-blankline.lua
 │   │           ├── linting.lua
 │   │           ├── lualine.lua
@@ -87,11 +90,19 @@ dotfiles/
 │   │           ├── notify.lua
 │   │           ├── nvim-autopairs.lua
 │   │           ├── supermaven.lua
+│   │           ├── surround.lua
 │   │           ├── telescope.lua
 │   │           ├── toggleterm.lua
 │   │           ├── treesitter.lua
 │   │           ├── trouble.lua
-│   │           └── vim-tmux-navigator.lua
+│   │           ├── vim-tmux-navigator.lua
+│   │           └── which-key.lua
+│   ├── scripts/            # Utility scripts
+│   │   └── tmux-sessionizer
+│   ├── shell/              # Shell configuration
+│   │   ├── .gitconfig
+│   │   ├── .zshrc
+│   │   └── starship.toml
 │   └── tmux/               # Terminal multiplexer
 │       └── .tmux.conf
 ├── .github/
@@ -134,10 +145,11 @@ Tiling window manager with a minimal 3-workspace setup:
 - **Lock screen**: Blurred screenshot via i3lock (`mod+Shift+x`)
 - **Capture menu**: Screenshot & screen recording via rofi (`mod+Shift+s`)
 - **Power profiles**: Performance/balanced/power-saver switcher (`mod+Shift+p`)
-- **Gaps**: 8px inner, 4px outer with rounded corners (picom)
+- **Scratchpad**: Floating toggle window (`mod+minus` show/hide, `mod+Shift+minus` stash)
+- **Gaps**: 8px inner, 4px outer
 - **Notifications**: Dunst with Yaru-blue-dark styling
 - **Status bar**: i3status with battery, Wi-Fi, CPU, memory, volume, date/time
-- **Compositor**: Picom with fading, shadows, and transparency (autostarted)
+- **Compositor**: Picom with fading, shadows, and transparency (optimized — no rounded corners for GPU efficiency)
 - **Touchpad**: Tap-to-click and natural scrolling via xinput at startup
 - **Screen sharing**: xdg-desktop-portal + PipeWire for browser-based screen share
 - **Video playback**: mpv for instant recording review
@@ -155,8 +167,11 @@ Modern Lua-based configuration using lazy.nvim as the plugin manager:
 - **Formatting**: conform.nvim with 3s timeout (Prettier, Black, gofmt, stylua, clang-format, rustfmt)
 - **Linting**: nvim-lint (Ruff, golangci-lint)
 - **File explorer**: Neo-tree (left panel, with tree expanders)
-- **Fuzzy finder**: Telescope
-- **Git integration**: lualine branch/diff display
+- **Fuzzy finder**: Telescope (files, grep, buffers, recent files, LSP symbols, diagnostics, git status)
+- **Git integration**: gitsigns.nvim (sign column markers, hunk navigation/staging/reset, inline blame) + lualine branch/diff display
+- **Navigation**: flash.nvim (jump to any visible character in 2 keystrokes), harpoon2 (pin files, instant switch with `<leader>1-5`)
+- **Editing**: nvim-surround (change/add/delete surrounding quotes, brackets, tags)
+- **Discoverability**: which-key.nvim (shows available keybinds on leader press)
 - **Terminal**: ToggleTerm (vertical split)
 - **tmux integration**: vim-tmux-navigator + custom send-to-pane keymaps
 - **Clipboard**: Explicit `<leader>y`/`<leader>p` (avoids X11 hangs)
@@ -174,11 +189,27 @@ Terminal multiplexer configured for development workflows:
 - **Pane navigation (alt)**: `Alt+h/j/k/l` (no prefix, direct tmux)
 - **Splits**: `prefix + Ctrl+v` (side-by-side), `prefix + Ctrl+b` (top-bottom)
 - **Window switching**: `Alt+q` / `Alt+w`
+- **Session management**: `prefix + p` (sessionizer — fuzzy-find project, create/switch session), `prefix + s` (list sessions), `prefix + w` (tree view)
 - **Theme**: Tokyo Night (matches the dark aesthetic)
 - **Status bar**: Top position with session name, host, and date/time
-- **Auto-destroy**: Sessions destroyed when terminal closes
+- **Clipboard**: OSC 52 passthrough (`set-clipboard on`) for seamless system clipboard
+- **Focus events**: Enabled for nvim autoread support
+- **History**: 50,000 lines scrollback
 - **Mouse**: Enabled for selection and scrolling
 - **Vi mode**: Copy-mode with vi bindings and xclip integration
+
+### Shell (zsh + Starship)
+
+Minimal zsh configuration with oh-my-zsh and Starship prompt:
+
+- **Prompt**: Starship with directory, git branch (red), git status, and language version indicators
+- **Language modules**: Node.js (󰎙), Rust (󱘗), Go (󰟓), Python (), C (), .NET (󰪮) — only shown in relevant project directories
+- **Aliases**: `lt` (lsd tree), `??` (GitHub Copilot suggest), `?!` (Copilot explain)
+- **Git config**: Rebase on pull, auto-setup remote, diff3 merge conflicts, rerere, common aliases (`git st`, `git lg`, `git undo`, `git wip`)
+
+### Scripts
+
+- **tmux-sessionizer**: Fuzzy-find projects in `~/workspace/`, create or switch to a named tmux session per project. Bound to `prefix + p` in tmux.
 
 ---
 
@@ -209,6 +240,9 @@ Terminal multiplexer configured for development workflows:
 | [xclip](https://github.com/astrand/xclip) | Clipboard integration |
 | [xinput](https://www.x.org/) | Touchpad configuration |
 | [Node.js](https://nodejs.org/) | Markdown preview plugin |
+| [fzf](https://github.com/junegunn/fzf) | Fuzzy finder (tmux-sessionizer) |
+| [Starship](https://starship.rs/) | Cross-shell prompt |
+| [lsd](https://github.com/lsd-rs/lsd) | Modern ls replacement (optional) |
 
 For a quick installation of i3-related packages on Ubuntu/Debian:
 
@@ -248,6 +282,15 @@ ln -sfn ~/dotfiles/src/nvim/lua ~/.config/nvim/lua
 
 # tmux
 ln -sf ~/dotfiles/src/tmux/.tmux.conf ~/.tmux.conf
+
+# Shell
+ln -sf ~/dotfiles/src/shell/.zshrc ~/.zshrc
+ln -sf ~/dotfiles/src/shell/.gitconfig ~/.gitconfig
+ln -sf ~/dotfiles/src/shell/starship.toml ~/.config/starship.toml
+
+# Scripts
+ln -sf ~/dotfiles/src/scripts/tmux-sessionizer ~/.local/bin/tmux-sessionizer
+chmod +x ~/.local/bin/tmux-sessionizer
 ```
 
 After linking, reload each tool:
