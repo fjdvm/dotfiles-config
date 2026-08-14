@@ -29,3 +29,6 @@ src/nvim/plugin/
 # Secrets / local overrides
 .env
 *.local
+
+# MkDocs build output
+site/

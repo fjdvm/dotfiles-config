@@ -312,6 +312,8 @@ tmux source-file ~/.tmux.conf
 
 Detailed per-component documentation is available in the [`docs/`](docs/) directory:
 
+- [`docs/keybindings.md`](docs/keybindings.md) — **Complete keybindings reference** with quick reference card, organized by tool (i3, tmux, Neovim)
+- [`docs/workflow.md`](docs/workflow.md) — **Workflow guide** explaining how all tools work together in daily development
 - [`docs/i3.md`](docs/i3.md) — i3 keybindings, workspace layout, touchpad, capture menu, power profiles, screen sharing, and companion services
 - [`docs/neovim.md`](docs/neovim.md) — Plugin list, LSP configuration, Rose Pine theme, and keybinding reference
 - [`docs/tmux.md`](docs/tmux.md) — Session workflow, keybindings, and theme details

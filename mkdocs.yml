@@ -1,0 +1,71 @@
+site_name: Dotfiles Documentation
+site_description: Personal Linux dev environment — i3 + Neovim + tmux + Alacritty
+site_url: https://fjdvm.github.io/dotfiles-config/
+repo_url: https://github.com/fjdvm/dotfiles-config
+repo_name: fjdvm/dotfiles-config
+
+theme:
+  name: material
+  palette:
+    - scheme: slate
+      primary: deep purple
+      accent: purple
+      toggle:
+        icon: material/brightness-4
+        name: Switch to light mode
+    - scheme: default
+      primary: deep purple
+      accent: purple
+      toggle:
+        icon: material/brightness-7
+        name: Switch to dark mode
+  font:
+    text: Inter
+    code: Fira Code
+  features:
+    - navigation.instant
+    - navigation.tracking
+    - navigation.sections
+    - navigation.expand
+    - navigation.top
+    - search.highlight
+    - search.suggest
+    - content.code.copy
+    - toc.follow
+  icon:
+    repo: fontawesome/brands/github
+
+nav:
+  - Home: index.md
+  - Getting Started:
+    - Workflow Guide: workflow.md
+    - Keybindings Reference: keybindings.md
+  - Components:
+    - i3 Window Manager: i3.md
+    - Neovim: neovim.md
+    - tmux: tmux.md
+    - Alacritty: alacritty.md
+  - Credits: credits.md
+
+markdown_extensions:
+  - pymdownx.highlight:
+      anchor_linenums: true
+  - pymdownx.superfences
+  - pymdownx.tabbed:
+      alternate_style: true
+  - pymdownx.keys
+  - admonition
+  - pymdownx.details
+  - attr_list
+  - md_in_html
+  - tables
+  - toc:
+      permalink: true
+
+plugins:
+  - search
+
+extra:
+  social:
+    - icon: fontawesome/brands/github
+      link: https://github.com/fjdvm
