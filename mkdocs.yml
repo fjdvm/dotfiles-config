@@ -38,7 +38,8 @@ theme:
     - header.autohide
   icon:
     repo: fontawesome/brands/github
-    logo: material/code-braces
+  logo: https://avatars.githubusercontent.com/u/144197869?v=4
+  favicon: https://avatars.githubusercontent.com/u/144197869?v=4
 
 nav:
   - Home: index.md
