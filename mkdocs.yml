@@ -1,6 +1,6 @@
 site_name: Dotfiles Documentation
 site_description: Personal Linux dev environment — i3 + Neovim + tmux + Alacritty
-site_url: https://fjdvm.github.io/dotfiles-config/
+site_url: https://www.buildwrite.me/dotfiles-config/
 repo_url: https://github.com/fjdvm/dotfiles-config
 repo_name: fjdvm/dotfiles-config
 
