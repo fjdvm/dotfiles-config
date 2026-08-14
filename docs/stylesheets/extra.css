@@ -140,8 +140,16 @@
 
 [data-md-color-scheme="slate"] .md-sidebar,
 [data-md-color-scheme="slate"] .md-sidebar * {
-  background-color: #1d1d1f;
+  background-color: #1d1d1f !important;
   color: #ffffff !important;
+  fill: #ffffff !important;
+}
+
+[data-md-color-scheme="slate"] .md-sidebar svg,
+[data-md-color-scheme="slate"] .md-sidebar .md-icon,
+[data-md-color-scheme="slate"] .md-sidebar .md-nav__icon {
+  color: #ffffff !important;
+  fill: #ffffff !important;
 }
 
 [data-md-color-scheme="slate"] .md-nav__link,
