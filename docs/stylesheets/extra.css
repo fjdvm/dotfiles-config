@@ -9,8 +9,10 @@
 }
 
 [data-md-color-scheme="slate"] {
-  --md-primary-fg-color: #f5f5f7;
+  --md-primary-fg-color: #ffffff;
+  --md-primary-fg-color--light: rgba(255, 255, 255, 0.7);
   --md-primary-bg-color: #000000;
+  --md-primary-bg-color--light: #1d1d1f;
   --md-default-bg-color: #1d1d1f;
   --md-default-fg-color: #f5f5f7;
   --md-default-fg-color--light: rgba(245, 245, 247, 0.7);
